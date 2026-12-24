@@ -262,7 +262,7 @@ input{font:inherit;color:var(--ink);background:#fff;border:3px solid var(--ink);
 
 const $ = id => document.getElementById(id);
 const T = window.THREE;
-if (!T) { $('fatal').hidden = false; $('btnStart').hidden = true; return; }
+if (!T) { $('fatal').hidden = false; $('btnStart').hidden = true; $('btnRank').hidden = true; return; }
 
 // ---------- 1. 공통 도구 ----------
 const TAU = Math.PI * 2;
@@ -912,7 +912,7 @@ const TYPE_LIST = Object.values(TYPES);
 const canvas = $('stage');
 let renderer;
 try { renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
-catch (e) { $('fatal').hidden = false; $('btnStart').hidden = true; return; }
+catch (e) { $('fatal').hidden = false; $('btnStart').hidden = true; $('btnRank').hidden = true; return; }
 const COARSE = window.matchMedia && matchMedia('(pointer: coarse)').matches;
 let quality = COARSE ? 1 : 2;           // 2 높음, 1 보통, 0 낮음. 느리면 알아서 내려간다
 renderer.shadowMap.enabled = true;
@@ -1304,27 +1304,30 @@ const snowPts = (() => {
 
 // 물건 아이콘. 실제 3D 모델을 작은 그림으로 한 번씩 찍어 둔다
 const ICON = {};
-(function makeIcons() {
+function makeIcons(extra) {                 // extra: [이름, 물체, 물체를 감싸는 상자] 목록 (물건 말고 따로 찍을 것)
   let r2;
   try { r2 = new T.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); } catch (e) { return; }
   r2.setSize(112, 112, false); r2.setClearColor(0x000000, 0);
   const sc = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, 0.05, 4000), d = new T.DirectionalLight(0xffffff, 2.2);
   d.position.set(-1.5, 3, 2.5); sc.add(new T.HemisphereLight(0xffffff, 0xb6bde8, 2.5), d);
   const dir = new T.Vector3(0.5, 0.42, 1).normalize(), size = new T.Vector3(), ctr = new T.Vector3();
-  for (const tp of TYPE_LIST) {
+  const jobs = TYPE_LIST.map(tp => {
     const g = getGeo(tp, 0), grp = new T.Group();
     grp.add(new T.Mesh(g.lit, plainMat)); if (g.glow) grp.add(new T.Mesh(g.glow, plainGlow));
+    return [tp.id, grp, g.lit.boundingBox];
+  }).concat(extra || []);
+  for (const [id, grp, box] of jobs) {
     sc.add(grp);
-    g.lit.boundingBox.getCenter(ctr); g.lit.boundingBox.getSize(size);
+    box.getCenter(ctr); box.getSize(size);
     const dist = size.length() / 2 / Math.sin(13 * PI / 180) * 0.94;
     cam.position.copy(ctr).addScaledVector(dir, dist); cam.lookAt(ctr);
     r2.render(sc, cam);
-    try { ICON[tp.id] = r2.domElement.toDataURL('image/png'); } catch (e) { /* 아이콘 없이도 게임은 된다 */ }
+    try { ICON[id] = r2.domElement.toDataURL('image/png'); } catch (e) { /* 아이콘 없이도 게임은 된다 */ }
     sc.remove(grp);
   }
   r2.dispose();
   if (r2.forceContextLoss) r2.forceContextLoss();
-})();
+}
 
 let viewAspect = 1;
 function resize() {
@@ -1507,8 +1510,16 @@ const santa = (() => {
     root.add(m); deer.push(m);
   }
   for (const m of root.children) m.position.z -= 3.4;                            // 행렬의 가운데가 원점에 오게 한다
-  return { root, deer, on: false, low: false, t: 0, dur: 14, dir: 1, az: 0, wait: 5, n: 0, shown: 0, bell: 0, puff: 0, drops: 0 };
+  // 도감에 넣을 그림용. 옆모습이 보이게 돌려 세운 사본
+  const icon = new T.Group();
+  for (const m of root.children) { const c = new T.Mesh(m.geometry, m.material); c.position.copy(m.position); icon.add(c); }
+  icon.rotation.y = -1.05; icon.updateMatrixWorld(true);
+  return {
+    root, deer, icon, on: false, low: false, real: false, t: 0, dur: 14, dir: 1, az: 0, wait: 5, n: 0, shown: 0, bell: 0, puff: 0, drops: 0,
+    caught: false, st: null, orb: 0, oa: 0, told: false, tellT: 0, x0: 0, x1: 0, z0: 0, zb: 0, y0: 0, sc: 1
+  };
 })();
+makeIcons([['santa', santa.icon, new T.Box3().setFromObject(santa.icon)]]);
 
 // 눈밭에 남는 굴린 자국
 const trail = (() => {
@@ -2035,6 +2046,7 @@ const Rank = (() => {
 
 // ---------- 7. 게임 진행 ----------
 const START_R = 0.5, ROUND = 90, LEVEL_BONUS = 6, SM_FACE = 0.3;      // 기본 90초, 레벨이 오를 때마다 6초씩 더
+const SANTA_NEED = 22.5;                                              // 이만큼 커지면(레벨 10) 날아가는 산타도 붙일 수 있다
 const maxSpeed = r => 7.2 * Math.pow(r, 0.7);
 const store = { best: 0, muted: false };
 try { store.best = parseFloat(localStorage.getItem('dd_best')) || 0; store.muted = localStorage.getItem('dd_muted') === '1'; } catch (e) { /* 저장소 없이 진행 */ }
@@ -2049,7 +2061,7 @@ const G = {
   stuck: [], anims: []
 };
 const camPos = new T.Vector3(), camLook = new T.Vector3(), _cp = new T.Vector3(), _cl = new T.Vector3(), view = { x: 0, y: 0 };
-const _v1 = new T.Vector3(), _q1 = new T.Quaternion(), _q2 = new T.Quaternion(), _qI = new T.Quaternion(), _up = new T.Vector3(0, 1, 0), _in = { x: 0, z: 0 };
+const _v1 = new T.Vector3(), _q1 = new T.Quaternion(), _q2 = new T.Quaternion(), _qI = new T.Quaternion(), _up = new T.Vector3(0, 1, 0), _in = { x: 0, z: 0 }, _eu = new T.Euler();
 
 function setMode(m) { G.mode = m; G.modeT = 0; }
 function setRadius() { G.r = Math.cbrt(G.mass); }
@@ -2086,7 +2098,7 @@ function startGame() {
     canvas.classList.remove('cut'); void canvas.offsetWidth; canvas.classList.add('cut');
   }
   mapUsed = true;
-  santaStop(20);
+  santaReset(20);
   resetWorld();
   setMode('ready'); G.paused = false;
   ui.el.title.classList.add('out'); ui.el.result.hidden = true; ui.el.pause.hidden = true;
@@ -2258,15 +2270,77 @@ function updateAnims(dt) {
 
 // ----- 산타 -----
 // 시작 화면과 결과 화면에서는 달 앞 하늘을 가로지르고, 굴리는 동안에는 눈밭 위를 낮게 지나가며 선물을 떨어뜨린다
-function santaStop(wait) { santa.on = false; santa.root.visible = false; santa.wait = wait; }
+// 눈덩이가 아주 커지면(SANTA_NEED) 산타는 눈덩이를 따라오지 않고 정해진 길로 날고, 굴려서 닿으면 눈덩이에 붙는다
+function santaStop(wait) { const s = santa; s.on = false; s.wait = wait; if (!s.caught) s.root.visible = false; }
+function santaReset(wait) { const s = santa; s.caught = false; s.st = null; s.orb = 0; s.oa = 0; s.told = false; s.tellT = 0; santaStop(wait); }
 function santaStart(low) {
   const s = santa;
   s.on = true; s.low = low; s.t = 0; s.dur = low ? 7.5 : 14; s.dir = s.n++ % 2 ? -1 : 1; s.drops = 0; s.bell = 0; s.puff = 0;
+  s.real = low && G.r >= SANTA_NEED;
+  if (s.real) {                                          // 지금 보이는 눈밭을 가로지르는 길을 미리 정해 둔다
+    const D = G.camD, W = 0.9 * D * Math.tan(camera.fov * PI / 360) * viewAspect + 0.3 * D;
+    s.x0 = camLook.x - s.dir * W; s.x1 = camLook.x + s.dir * W; s.z0 = camLook.z - 0.2 * D; s.zb = 0.05 * D; s.y0 = G.r * 0.9; s.sc = D * 0.025;
+  }
+  s.root.rotation.set(0, 0, 0);
   const camAz = Math.atan2(camLook.x - camPos.x, camPos.z - camLook.z), moonAz = Math.atan2(MOON_DIR.x, -MOON_DIR.z);
   const d = Math.atan2(Math.sin(moonAz - camAz), Math.cos(moonAz - camAz));
   s.az = Math.abs(d) < 0.5 ? moonAz : camAz;            // 달이 화면에 있으면 달 앞으로, 없으면 보고 있는 쪽 하늘로
   s.root.visible = true;
-  if (low && s.shown < 2) { s.shown++; ui.toast('방울 소리가 들려요. 산타가 지나가요!', ICON.sleigh, 3); }
+  if (s.real) ui.toast('산타가 지나가요. 굴려서 붙여봐요!', ICON.santa, 3);
+  else if (low && s.shown < 2) { s.shown++; ui.toast('방울 소리가 들려요. 산타가 지나가요!', ICON.santa, 3); }
+}
+function catchSanta(px, pz) {
+  const s = santa, root = s.root, r = G.r, sc = root.scale.x, k = Math.min(1, 0.75 * r / (5.15 * sc));
+  s.on = false; s.caught = true; s.orb = 0; s.oa = 0;
+  const up = new T.Vector3(px - G.x, clamp(root.position.y + sc * 1.2 - r, -r * 0.2, r * 0.9), pz - G.z);      // 붙을 자리. 바닥이나 꼭대기는 피한다
+  if (up.lengthSq() < 1e-6) up.set(0, 0, 1);
+  up.normalize();
+  // 썰매 바닥이 눈덩이 겉에 닿고, 날아가던 방향 그대로 겉을 따라 눕는다
+  const fwd = new T.Vector3(s.dir, 0, 0).addScaledVector(up, -up.x * s.dir);
+  if (fwd.lengthSq() < 1e-4) fwd.set(0, 0, 1).addScaledVector(up, -up.z);
+  fwd.normalize();
+  _q1.setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3().crossVectors(up, fwd), up, fwd));
+  _qI.copy(ballQ).invert();
+  s.st = {
+    t: 0, sc0: sc, sc1: sc * k, sink: 0.25 * sc * k,
+    p0: new T.Vector3(root.position.x - G.x, root.position.y - r - G.gy, root.position.z - G.z).applyQuaternion(_qI), q0: _qI.clone().multiply(root.quaternion),
+    dir: up.clone().applyQuaternion(_qI), q1: _qI.clone().multiply(_q1)
+  };
+  G.mass *= 1.1; setRadius();                           // 산타는 지금 크기의 1할만큼 눈덩이를 키워 준다
+  G.count++; G.counts.santa = 1; G.pulse = 1; G.shake = 0.4;
+  Snd.tierUp(); Snd.jingle(1);
+  for (const c of [0xffd35a, 0xff6f8a, 0xffffff]) burst(px, root.position.y, pz, 10, 3 + r * 1.6, 0.08 + r * 0.07, c);
+  ui.toast('산타까지 붙였어요!', ICON.santa, 3); ui.setSize(G.r, true);
+}
+function santaFx(dt, sc, bell, trail) {                 // 순록 발 구르기, 방울 소리, 금빛 가루
+  const s = santa, root = s.root;
+  for (let i = 0; i < 6; i++) { const m = s.deer[i], ph = G.t * 9 + i * 1.1; m.position.y = Math.sin(ph) * 0.14; m.rotation.x = Math.cos(ph) * 0.13; }
+  if (bell > 0 && (s.bell -= dt) <= 0) { s.bell = 0.17; Snd.jingle(bell); }
+  if (trail && (s.puff -= dt) <= 0) {
+    s.puff = 0.045;
+    _v1.set(0, 0.6 + Math.random(), -5.4).multiplyScalar(sc).applyQuaternion(root.quaternion).add(root.position);
+    spawnPuff(_v1.x, _v1.y, _v1.z, (Math.random() - 0.5) * sc, (Math.random() - 0.3) * sc, (Math.random() - 0.5) * sc, sc * (0.14 + Math.random() * 0.16), 0.7 + Math.random() * 0.5, Math.random() < 0.6 ? 0xffd35a : 0xffffff, sc * 0.4);
+  }
+}
+// 붙은 산타는 눈덩이와 함께 구른다. 판이 끝나 눈사람 머리가 올라가면 떨어져 나와 머리 둘레를 빙글빙글 돈다
+function santaRide(dt) {
+  const s = santa, st = s.st, root = s.root, r = G.rv;
+  if (st.t < 0.35) st.t += dt;
+  const u = Math.min(1, st.t / 0.35), e = easeOutCubic(u);
+  _pA.copy(st.p0).lerp(_v1.copy(st.dir).multiplyScalar(r - st.sink), e).applyQuaternion(ballQ);
+  _pA.x += G.x; _pA.y += r + G.gy; _pA.z += G.z;
+  _qA.copy(st.q0).slerp(st.q1, e).premultiply(ballQ);
+  let sc = lerp(st.sc0, st.sc1, e) * (1 + 0.3 * Math.sin(u * PI));
+  const fly = (G.mode === 'ending' && G.modeT >= 1) || G.mode === 'result';
+  if (fly) {
+    s.orb = Math.min(1, s.orb + dt / 1.4); s.oa += dt * 0.85;
+    const o = smooth(0, 1, s.orb), a = s.oa + SM_FACE, R = G.r * 1.25;
+    _v1.set(G.x + Math.sin(a) * R, G.gy + G.r * (3.05 + Math.sin(a * 2) * 0.1), G.z + Math.cos(a) * R);
+    _q2.setFromEuler(_eu.set(-0.05, a + H, -0.22, 'YXZ'));                      // 도는 쪽을 보고 안쪽으로 살짝 기운다
+    _pA.lerp(_v1, o); _qA.slerp(_q2, o); sc = lerp(sc, G.r * 0.116, o);
+  }
+  root.position.copy(_pA); root.quaternion.copy(_qA); root.scale.setScalar(sc);
+  santaFx(dt, sc, fly && s.oa < 3 ? 0.5 : 0, fly);
 }
 function dropGift(x, z, y) {
   const r = G.r, s = Math.max(1, 2.1 * r), fr = TYPES.gift.fr * s;
@@ -2282,13 +2356,25 @@ function dropGift(x, z, y) {
 }
 function updateSanta(dt) {
   const s = santa, play = G.mode === 'play', sky = G.mode === 'title' || G.mode === 'result';
+  if (s.caught) { santaRide(dt); return; }
+  if (play && G.r >= SANTA_NEED) {                       // 충분히 커졌으면 알려 주고, 곧 산타를 보낸다
+    if (!s.told) { s.told = true; s.tellT = 3; }
+    else if (s.tellT > 0 && (s.tellT -= dt) <= 0) { ui.toast('이제 날아가는 산타도 붙일 수 있어요', ICON.santa, 3); if (!s.on) s.wait = Math.min(s.wait, 4); }
+  }
   if (!s.on) { if ((play || sky) && (s.wait -= dt) <= 0) santaStart(play); return; }
   if (s.low ? !play : !sky) { santaStop(s.wait); return; }
   s.t += dt;
   const u = s.t / s.dur, root = s.root;
-  if (u >= 1) { santaStop(play ? 55 : G.mode === 'title' ? 26 : 30); return; }
+  if (u >= 1) { santaStop(play ? (s.real ? 16 : 55) : G.mode === 'title' ? 26 : 30); return; }
   let sc;
-  if (s.low) {
+  if (s.real) {
+    sc = s.sc;
+    const x = lerp(s.x0, s.x1, u), z = s.z0 + Math.sin(u * PI) * s.zb, y = s.y0 + Math.sin(s.t * 2.2) * sc * 0.4;
+    root.position.set(x, y, z); root.rotation.y = s.dir * H;
+    // 눈덩이가 썰매 행렬 어디에든 닿으면 붙는다
+    const t = clamp((G.x - x) * s.dir, -5 * sc, 5 * sc), px = x + s.dir * t;
+    if (Math.hypot(G.x - px, G.z - z, y + sc * 1.2 - G.r) < G.r * 0.92 + 1.6 * sc) { root.scale.setScalar(sc); catchSanta(px, z); return; }
+  } else if (s.low) {
     const D = G.camD, W = 0.9 * D * Math.tan(camera.fov * PI / 360) * viewAspect + 0.3 * D;
     const x = camLook.x + s.dir * lerp(-W, W, u), z = camLook.z - 0.05 * D + Math.sin(u * PI) * 0.05 * D, y = 0.24 * D + Math.sin(s.t * 2.2) * 0.012 * D;
     sc = D * 0.025;
@@ -2302,13 +2388,7 @@ function updateSanta(dt) {
   }
   root.scale.setScalar(sc);
   root.rotation.x = Math.sin(G.t * 1.7) * 0.06 - 0.04;
-  for (let i = 0; i < 6; i++) { const m = s.deer[i], ph = G.t * 9 + i * 1.1; m.position.y = Math.sin(ph) * 0.14; m.rotation.x = Math.cos(ph) * 0.13; }
-  if ((s.bell -= dt) <= 0) { s.bell = 0.17; Snd.jingle(Math.sin(u * PI) * (s.low ? 1 : 0.7)); }
-  if ((s.puff -= dt) <= 0) {                           // 썰매 뒤로 금빛 가루가 흩날린다
-    s.puff = 0.045;
-    const fx = Math.sin(root.rotation.y), fz = Math.cos(root.rotation.y), p = root.position;
-    spawnPuff(p.x - fx * 5.4 * sc, p.y + sc * (0.6 + Math.random()), p.z - fz * 5.4 * sc, (Math.random() - 0.5) * sc, (Math.random() - 0.3) * sc, (Math.random() - 0.5) * sc, sc * (0.14 + Math.random() * 0.16), 0.7 + Math.random() * 0.5, Math.random() < 0.6 ? 0xffd35a : 0xffffff, sc * 0.4);
-  }
+  santaFx(dt, sc, Math.max(0.03, Math.sin(u * PI)) * (s.low ? 1 : 0.7), true);
 }
 
 // ----- 펭귄 -----
@@ -2408,6 +2488,13 @@ function showResult() {
     img.alt = tp.name + (n ? ' ' + n + '개' : ' 아직 못 붙임'); img.src = ICON[tp.id] || ''; li.title = tp.name;
     li.appendChild(img);
     if (n) { const em = document.createElement('em'); em.textContent = n; li.appendChild(em); } else li.className = 'no';
+    dex.appendChild(li);
+  }
+  {                                 // 도감 마지막 칸은 산타
+    const n = G.counts.santa || 0, li = document.createElement('li'), img = document.createElement('img');
+    img.alt = '산타' + (n ? ' 붙임' : ' 아직 못 붙임'); img.src = ICON.santa || ''; li.title = '산타';
+    li.appendChild(img);
+    if (n) { const em = document.createElement('em'); em.textContent = n; li.appendChild(em); $('resNote').textContent = '날아가던 산타까지 붙였어요. 메리 크리스마스!'; } else li.className = 'no';
     dex.appendChild(li);
   }
   ui.el.hud.hidden = true; ui.el.result.hidden = false; showBest();
@@ -2601,7 +2688,7 @@ if (hot && hot.ready) {
   setTimeout(() => boot({}), 1500);          // 응답이 없어도 게임은 시작한다
 } else boot((hot && hot.data) || {});
 
-window.__dd = { G, items, santa, santaStart, TIERS, TYPES, SEA_TIER, R: { R_PLAY, R_SEA, R_WORLD }, Rank, step, render, newMap, seed: () => mapSeed, start: startGame, stop() { running = false; }, steer(x, z) { input.jx = x; input.jz = z; }, quality: () => quality, info: () => renderer.info.render };
+window.__dd = { G, items, santa, santaStart, SANTA_NEED, TIERS, TYPES, SEA_TIER, R: { R_PLAY, R_SEA, R_WORLD }, Rank, step, render, newMap, seed: () => mapSeed, start: startGame, stop() { running = false; }, steer(x, z) { input.jx = x; input.jz = z; }, quality: () => quality, info: () => renderer.info.render };
 })();
 </script>
 </body>
