@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>데굴데굴 눈사람</title>
-<meta name="claude:search" content="데굴데굴 눈사람은 크리스마스 밤 마을에서 눈덩이를 굴려 사탕, 선물, 눈사람, 트리, 오두막을 차례로 붙이고, 충분히 커지면 섬 밖 얼음 바다로 나가 빙산, 풍차, 등대, 범선, 얼음 성, 눈 산까지 붙여 키우는 3D 아케이드 게임입니다. 판마다 마을 배치가 새로 섞이고, 산타가 썰매를 타고 지나가며 선물을 떨어뜨립니다. 방향키나 WASD, 화면 드래그로 꼬마 펭귄과 눈덩이를 움직이고, 열한 단계 레벨이 오를 때마다 시간이 늘며, 시간이 끝나면 완성된 눈사람의 키로 랭킹을 겨룹니다. 남색 밤하늘과 하얀 눈밭 위에 사탕 색 스티커 UI가 올라간 화면이며, 굴릴수록 커지는 덩어리 굴리기류 캐주얼 게임입니다.">
+<meta name="claude:search" content="데굴데굴 눈사람은 크리스마스 밤 마을에서 눈덩이를 굴려 사탕, 선물, 눈사람, 트리, 오두막을 차례로 붙이고, 충분히 커지면 섬 밖 얼음 바다로 나가 빙산, 풍차, 등대, 범선, 얼음 성, 눈 산까지 붙여 키우는 3D 아케이드 게임입니다. 삼천 개가 넘는 물건이 판마다 새로 섞여 놓이고, 산타가 썰매를 타고 지나가며 선물을 떨어뜨리며, 아주 크게 키우면 산타까지 붙일 수 있습니다. 방향키나 WASD, 화면 드래그로 꼬마 펭귄과 눈덩이를 움직이고, 열한 단계 레벨이 오를 때마다 시간이 늘며, 시간이 끝나면 완성된 눈사람의 키가 기록으로 남습니다. 남색 밤하늘과 하얀 눈밭 위에 사탕 색 스티커 UI가 올라간 화면이며, 굴릴수록 커지는 덩어리 굴리기류 캐주얼 게임입니다.">
 <meta name="description" content="눈덩이를 굴려 사탕부터 눈 산까지 붙여 키우는 3D 크리스마스 게임">
 <meta property="og:title" content="데굴데굴 눈사람">
 <meta property="og:description" content="눈덩이를 굴려 사탕부터 눈 산까지 붙여 키우고, 눈사람 키로 랭킹을 겨뤄요">
@@ -167,6 +167,7 @@ input{font:inherit;color:var(--ink);background:#fff;border:3px solid var(--ink);
 .sheet h2{font-family:var(--display);font-weight:400;font-size:clamp(26px,5vmin,36px)}
 .ghost{font-size:clamp(16px,2.4vmin,19px);padding:.5em 1.1em;border:3px solid var(--ink);border-radius:999px;color:var(--ink);background:#fff}
 .ghost:active{transform:translateY(2px)}
+a.ghost{display:inline-block;text-decoration:none}
 </style>
 <section id="pause" class="screen" hidden aria-label="일시정지">
   <div class="sheet stk">
@@ -195,7 +196,7 @@ input{font:inherit;color:var(--ink);background:#fff;border:3px solid var(--ink);
 .dex li.no img{filter:brightness(0);opacity:.16}
 .dex em{position:absolute;right:-2px;bottom:-2px;font-style:normal;font-size:10px;line-height:1;padding:2px 4px;border-radius:99px;background:var(--ink);color:#fff}
 .rline{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:15px;padding:7px 12px;border-radius:12px;background:#ffe9b0}
-.rline button{font-size:14px;padding:.35em .9em;margin-left:auto}
+.rline button,.rline a{font-size:14px;padding:.35em .9em;margin-left:auto;text-decoration:none}
 .rline input{font-size:14px;flex:1 1 7em;width:7em}
 .acts{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;padding-top:2px}
 @media (max-height:560px){ .card{width:min(100%,440px);padding:12px 16px 14px;gap:8px} .note{display:none} .rline{padding:4px 10px;font-size:14px} .hgt b{font-size:40px} .stats div{padding:5px} .dex{grid-template-columns:repeat(13,1fr);gap:3px} .card .go{font-size:20px} }
@@ -206,7 +207,7 @@ input{font:inherit;color:var(--ink);background:#fff;border:3px solid var(--ink);
     <p class="rk" id="resRank"></p>
     <p class="hgt"><small>눈사람 키</small><b id="resH"></b><span id="resNew" class="new" hidden>신기록!</span></p>
     <p class="note" id="resNote"></p>
-    <p class="rline" id="resRankLine" hidden><span id="resRankTxt"></span><input id="nameIn" maxlength="12" autocomplete="off" placeholder="닉네임" aria-label="랭킹에 올릴 닉네임" hidden><button id="btnJoin" class="ghost" hidden>랭킹에 올리기</button></p>
+    <p class="rline" id="resRankLine" hidden><span id="resRankTxt"></span><input id="nameIn" maxlength="12" autocomplete="off" placeholder="닉네임" aria-label="랭킹에 올릴 닉네임" hidden><button id="btnJoin" class="ghost" hidden>랭킹에 올리기</button><a id="resLink" class="ghost" href="https://onuoz.github.io/degul/" target="_blank" rel="noopener" hidden>전체 랭킹은 여기서</a></p>
     <dl class="stats">
       <div><dt>붙인 물건</dt><dd id="resCount"></dd></div>
       <div><dt>레벨</dt><dd id="resLv"></dd></div>
@@ -219,13 +220,10 @@ input{font:inherit;color:var(--ink);background:#fff;border:3px solid var(--ink);
 
 <style>
 #rank{align-items:center;justify-content:center;background:rgba(18,23,63,.6);pointer-events:auto}
-.board{width:min(100%,450px);max-height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:10px;padding:16px 18px 16px;animation:cardin .4s cubic-bezier(.2,1.3,.4,1) both}
+.board{width:min(100%,450px);max-height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;gap:10px;padding:16px 18px 16px;animation:cardin .4s cubic-bezier(.2,1.3,.4,1) both}
 .board header{display:flex;align-items:center;justify-content:space-between}
 .board h2{font-family:var(--display);font-weight:400;font-size:clamp(24px,4.6vmin,32px);line-height:1}
 .board .x{width:38px;height:38px;border-radius:50%;border:3px solid var(--ink);background:#fff;color:var(--ink);font-size:20px;line-height:1;display:grid;place-items:center}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:99px;background:#f3e9d8}
-.tabs button{padding:7px 8px;border-radius:99px;font-size:15px;color:var(--ink)}
-.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
 .rows{list-style:none;padding:0;overflow-y:auto;touch-action:pan-y;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:5px;min-height:96px}
 .rows li{display:flex;align-items:center;gap:9px;padding:6px 12px 6px 7px;border-radius:12px;background:#f3e9d8;font-size:16px}
 .rows li.me{background:#c9f3e4;box-shadow:inset 0 0 0 2px var(--ink)}
@@ -237,15 +235,16 @@ input{font:inherit;color:var(--ink);background:#fff;border:3px solid var(--ink);
 .rows .lv{flex:none;font-size:12px;line-height:1;padding:3px 7px;border-radius:99px;background:var(--ink);color:#fff}
 .rows .ht{flex:none;min-width:4.2em;text-align:right;font-weight:400;font-family:var(--display);font-size:18px;font-variant-numeric:tabular-nums}
 .bnote{font-size:13px;line-height:1.4;color:rgba(28,33,86,.75);text-wrap:pretty}
+.blink{justify-self:start;font-size:15px;text-decoration:none}
 .nrow{display:flex;align-items:center;gap:8px;font-size:14px}
 .nrow input{flex:1;font-size:15px} .nrow button{font-size:14px;padding:.35em .9em}
 </style>
 <section id="rank" class="screen" hidden aria-label="랭킹">
   <div class="board stk" role="dialog" aria-modal="true" aria-labelledby="rankTitle">
-    <header><h2 id="rankTitle">랭킹</h2><button id="btnRankClose" class="x" aria-label="랭킹 닫기">×</button></header>
-    <div class="tabs" id="rankTabs" role="tablist"><button id="tabAll" role="tab" aria-selected="true">함께 굴린 사람들</button><button id="tabMine" role="tab" aria-selected="false">내 기록</button></div>
+    <header><h2 id="rankTitle">전체 랭킹</h2><button id="btnRankClose" class="x" aria-label="랭킹 닫기">×</button></header>
     <ol class="rows" id="rankList"></ol>
     <p class="bnote" id="rankNote"></p>
+    <a id="rankLink" class="ghost blink" href="https://onuoz.github.io/degul/" target="_blank" rel="noopener" hidden>전체 랭킹에서 겨루기 · onuoz.github.io/degul</a>
     <p class="nrow" id="rankNameRow" hidden><label for="nameIn2">닉네임</label><input id="nameIn2" maxlength="12" autocomplete="off"><button id="btnName" class="ghost">저장</button></p>
   </div>
 </section>
@@ -262,7 +261,7 @@ input{font:inherit;color:var(--ink);background:#fff;border:3px solid var(--ink);
 
 const $ = id => document.getElementById(id);
 const T = window.THREE;
-if (!T) { $('fatal').hidden = false; $('btnStart').hidden = true; $('btnRank').hidden = true; return; }
+if (!T) { $('fatal').hidden = false; $('btnStart').hidden = true; $('btnRank').hidden = true; return; }      // 라이브러리를 못 받으면 아무것도 할 수 없다
 
 // ---------- 1. 공통 도구 ----------
 const TAU = Math.PI * 2;
@@ -288,6 +287,7 @@ function mulberry32(seed) {
   };
 }
 const fmtM = v => (v >= 10 ? v.toFixed(1) : v.toFixed(2)) + 'm';
+const ICON = {};           // 물건 아이콘 (3D 화면이 열린 뒤에 채워진다)
 
 // 색상표. 사탕 가게 색을 기준으로 잡았다
 const C = {
@@ -864,55 +864,205 @@ const SEA_TIER = 5;       // 이 단계부터 섬 밖 얼음 바다로 나갈 �
 // cap은 한 판에 놓일 수 있는 최대 개수, sea는 얼음 바다에 놓이는 물건
 const TYPES = {};
 [
-  ['candy', '사탕', 0, .017, .22, .34, { variants: 3, scale: 1.3, tilt: .3, sink: .3, cap: 170 }],
-  ['cookie', '쿠키', 0, .018, .22, .47, { scale: 1.3, tilt: .2, sink: .3, face: 1, cap: 70 }],
-  ['ornament', '방울 장식', 0, .020, .2, .5, { variants: 3, scale: 1.25, tilt: .2, sink: .3, cap: 70 }],
-  ['cane', '지팡이 사탕', 0, .023, .16, .6, { scale: 1.3, tilt: .3, sink: .2, cap: 70 }],
-  ['gift', '선물 상자', 1, .11, .3, .52, { variants: 4, sink: .25, cap: 100 }],
-  ['stocking', '양말', 1, .1, .22, .55, { variants: 2, tilt: .15, sink: .2, cap: 26 }],
-  ['ginger', '진저브레드맨', 1, .1, .26, .64, { tilt: .1, face: 1, cap: 46 }],
-  ['bell', '종', 1, .12, .24, .47, { tilt: .15, sink: .2, cap: 46 }],
-  ['cocoa', '코코아', 1, .11, .3, .5, { scale: 1.45, tilt: .1, sink: .2, cap: 26 }],
-  ['teddy', '곰 인형', 2, .27, .34, .79, { face: 1, cap: 26 }],
-  ['biggift', '큰 선물', 2, .31, .6, 1.04, { variants: 3, scale: 2, sink: .2, cap: 60 }],
-  ['sled', '썰매', 2, .27, .6, .33, { sink: .1, cap: 24 }],
-  ['minisnow', '꼬마 눈사람', 2, .27, .32, .9, { variants: 2, face: 1, cap: 48 }],
-  ['wreath', '리스', 2, .27, .5, 1.15, { face: 1, tilt: .08, cap: 22 }],
-  ['snowman', '눈사람', 3, 1.6, .6, 2.35, { variants: 2, face: 1, cap: 36 }],
-  ['reindeer', '순록', 3, 1.5, .6, 1.85, { face: 1, cap: 24 }],
-  ['stree', '꼬마 트리', 3, 1.4, .75, 2.4, { vr: .8, cap: 36 }],
-  ['mailbox', '우체통', 3, 1.15, .36, 1.2, { face: 1, cap: 26 }],
-  ['nutcracker', '호두까기 인형', 3, 1.5, .46, 2.4, { face: 1, cap: 20 }],
-  ['post', '사탕 울타리', 3, .6, .3, 1.75, { cap: 100 }],
-  ['lamp', '가로등', 4, 2.8, .32, 4.45, { vr: .45, pool: 5, face: 1, cap: 32 }],
-  ['tree', '트리', 4, 4.4, 1.25, 4.95, { vr: 1.6, cap: 26 }],
-  ['igloo', '이글루', 4, 4.8, 2.4, 2.0, { vr: 2.2, face: 1, sink: .08, cap: 9 }],
-  ['sleigh', '산타 썰매', 4, 7, 1.6, 2.3, { vr: 1.6, sink: .1, cap: 1 }],
-  ['pine', '전나무', 5, 11, 1.9, 8, { vr: 2.4, sink: .1, cap: 80 }],
-  ['cabin', '오두막', 5, 17, 3.1, 5, { variants: 3, vr: 3, pool: 4.6, poolZ: 3.4, sink: .1, cap: 18 }],
-  ['icechunk', '얼음 덩어리', 5, 13, 2.6, 4, { sea: 1, vr: 2.8, sink: .1, cap: 48 }],
-  ['icehut', '얼음낚시 오두막', 5, 15, 2.3, 3.9, { sea: 1, variants: 3, vr: 2.3, sink: .1, cap: 27 }],
-  ['gianttree', '대왕 트리', 6, 230, 5.6, 16.4, { vr: 6.2, pool: 17, sink: .06, cap: 1 }],
-  ['iceberg', '빙산', 6, 55, 5.2, 9.6, { sea: 1, variants: 2, scale: .8, vr: 6, sink: .06, cap: 30 }],
-  ['boat', '고깃배', 6, 50, 4.6, 8.3, { sea: 1, variants: 2, scale: .85, vr: 4.3, sink: .06, tilt: .05, cap: 16 }],
-  ['windmill', '풍차', 7, 170, 5.2, 18.4, { sea: 1, scale: .8, vr: 7.2, sink: .04, cap: 16 }],
-  ['bigberg', '큰 빙산', 7, 160, 9.5, 18, { sea: 1, variants: 2, scale: 1.5, vr: 11, sink: .05, cap: 26 }],
-  ['lighthouse', '등대', 8, 500, 6, 28.3, { sea: 1, scale: .75, vr: 7.1, pool: 22, sink: .04, cap: 9 }],
-  ['tallship', '범선', 8, 540, 10.5, 28, { sea: 1, scale: .7, vr: 8.5, sink: .04, cap: 11 }],
-  ['icespire', '얼음 탑', 8, 470, 7, 28, { sea: 1, scale: .7, vr: 7, sink: .04, cap: 16 }],
-  ['castle', '얼음 성', 9, 1550, 19, 41, { sea: 1, scale: .62, vr: 21, sink: .03, cap: 6 }],
-  ['megaberg', '대빙산', 9, 1400, 18, 33.6, { sea: 1, variants: 2, scale: 2.8, vr: 21, sink: .04, cap: 19 }],
-  ['mountain', '눈 산', 10, 7000, 42, 75, { sea: 1, variants: 3, scale: .5, vr: 52, sink: .03, nofog: 1, cap: 24 }]
+  ['candy', '사탕', 0, 0.0142, .22, .34, { variants: 3, scale: 1.3, tilt: .3, sink: .3, cap: 370 }],
+  ['cookie', '쿠키', 0, 0.015, .22, .47, { scale: 1.3, tilt: .2, sink: .3, face: 1, cap: 175 }],
+  ['ornament', '방울 장식', 0, 0.0167, .2, .5, { variants: 3, scale: 1.25, tilt: .2, sink: .3, cap: 165 }],
+  ['cane', '지팡이 사탕', 0, 0.0192, .16, .6, { scale: 1.3, tilt: .3, sink: .2, cap: 165 }],
+  ['gift', '선물 상자', 1, 0.092, .3, .52, { variants: 4, sink: .25, cap: 280 }],
+  ['stocking', '양말', 1, 0.083, .22, .55, { variants: 2, tilt: .15, sink: .2, cap: 66 }],
+  ['ginger', '진저브레드맨', 1, 0.083, .26, .64, { tilt: .1, face: 1, cap: 92 }],
+  ['bell', '종', 1, 0.1, .24, .47, { tilt: .15, sink: .2, cap: 92 }],
+  ['cocoa', '코코아', 1, 0.092, .3, .5, { scale: 1.45, tilt: .1, sink: .2, cap: 66 }],
+  ['teddy', '곰 인형', 2, 0.225, .34, .79, { face: 1, cap: 66 }],
+  ['biggift', '큰 선물', 2, 0.258, .6, 1.04, { variants: 3, scale: 2, sink: .2, cap: 144 }],
+  ['sled', '썰매', 2, 0.225, .6, .33, { sink: .1, cap: 60 }],
+  ['minisnow', '꼬마 눈사람', 2, 0.225, .32, .9, { variants: 2, face: 1, cap: 115 }],
+  ['wreath', '리스', 2, 0.225, .5, 1.15, { face: 1, tilt: .08, cap: 55 }],
+  ['snowman', '눈사람', 3, 1.33, .6, 2.35, { variants: 2, face: 1, cap: 78 }],
+  ['reindeer', '순록', 3, 1.25, .6, 1.85, { face: 1, cap: 60 }],
+  ['stree', '꼬마 트리', 3, 1.17, .75, 2.4, { vr: .8, cap: 120 }],
+  ['mailbox', '우체통', 3, 0.96, .36, 1.2, { face: 1, cap: 66 }],
+  ['nutcracker', '호두까기 인형', 3, 1.25, .46, 2.4, { face: 1, cap: 55 }],
+  ['post', '사탕 울타리', 3, 0.5, .3, 1.75, { cap: 130 }],
+  ['lamp', '가로등', 4, 2.33, .32, 4.45, { vr: .45, pool: 5, face: 1, cap: 108 }],
+  ['tree', '트리', 4, 3.67, 1.25, 4.95, { vr: 1.6, cap: 80 }],
+  ['igloo', '이글루', 4, 4.0, 2.4, 2.0, { vr: 2.2, face: 1, sink: .08, cap: 24 }],
+  ['sleigh', '산타 썰매', 4, 5.8, 1.6, 2.3, { vr: 1.6, sink: .1, cap: 3 }],
+  ['pine', '전나무', 5, 9.2, 1.9, 8, { vr: 2.4, sink: .1, cap: 215 }],
+  ['cabin', '오두막', 5, 14.2, 3.1, 5, { variants: 3, vr: 3, pool: 4.6, poolZ: 3.4, sink: .1, cap: 54 }],
+  ['icechunk', '얼음 덩어리', 5, 7.9, 2.6, 4, { sea: 1, vr: 2.8, sink: .1, cap: 160 }],
+  ['icehut', '얼음낚시 오두막', 5, 9.1, 2.3, 3.9, { sea: 1, variants: 3, vr: 2.3, sink: .1, cap: 87 }],
+  ['gianttree', '대왕 트리', 6, 200, 5.6, 16.4, { vr: 6.2, pool: 17, sink: .06, cap: 1 }],
+  ['iceberg', '빙산', 6, 33, 5.2, 9.6, { sea: 1, variants: 2, scale: .8, vr: 6, sink: .06, cap: 102 }],
+  ['boat', '고깃배', 6, 30, 4.6, 8.3, { sea: 1, variants: 2, scale: .85, vr: 4.3, sink: .06, tilt: .05, cap: 50 }],
+  ['windmill', '풍차', 7, 103, 5.2, 18.4, { sea: 1, scale: .8, vr: 7.2, sink: .04, cap: 48 }],
+  ['bigberg', '큰 빙산', 7, 97, 9.5, 18, { sea: 1, variants: 2, scale: 1.5, vr: 11, sink: .05, cap: 86 }],
+  ['lighthouse', '등대', 8, 303, 6, 28.3, { sea: 1, scale: .75, vr: 7.1, pool: 22, sink: .04, cap: 28 }],
+  ['tallship', '범선', 8, 327, 10.5, 28, { sea: 1, scale: .7, vr: 8.5, sink: .04, cap: 35 }],
+  ['icespire', '얼음 탑', 8, 285, 7, 28, { sea: 1, scale: .7, vr: 7, sink: .04, cap: 54 }],
+  ['castle', '얼음 성', 9, 940, 19, 41, { sea: 1, scale: .62, vr: 21, sink: .03, cap: 19 }],
+  ['megaberg', '대빙산', 9, 850, 18, 33.6, { sea: 1, variants: 2, scale: 2.8, vr: 21, sink: .04, cap: 58 }],
+  ['mountain', '눈 산', 10, 3150, 42, 75, { sea: 1, variants: 3, scale: .5, vr: 52, sink: .03, nofog: 1, cap: 62 }]
 ].forEach(([id, name, tier, gain, fr, h, o], i) => {
   TYPES[id] = Object.assign({ id, name, tier, gain, fr, h, idx: i, need: TIERS[tier].need, variants: 1, scale: 1, tilt: 0, sink: .16, vr: fr, face: 0, pool: 0, poolZ: 0, sea: 0, nofog: 0, cap: 20 }, o);
 });
 const TYPE_LIST = Object.values(TYPES);
 
+// ---------- 랭킹 ----------
+// 전체 랭킹은 GitHub Pages(onuoz.github.io)에 올린 판에서만 켜진다. Supabase 표 degul_scores 하나에 기기마다 최고 기록 한 줄을 두고,
+// 누구나 읽을 수 있으며 쓰기는 degul_submit 함수로만 한다. 기기마다 만든 비밀값으로 자기 줄만 고칠 수 있다.
+// Claude 안에서 여는 판은 바깥 서버와 통신할 수 없어서, 이 기기에 저장된 내 기록만 보여 주고 전체 랭킹으로 가는 길을 달아 둔다.
+// (3D 화면보다 먼저 준비해서, 3D가 열리지 않는 기기에서도 랭킹은 볼 수 있다.)
+const Rank = (() => {
+  const el = {
+    box: $('rank'), title: $('rankTitle'), list: $('rankList'), note: $('rankNote'), link: $('rankLink'), nameRow: $('rankNameRow'), nameIn2: $('nameIn2'),
+    line: $('resRankLine'), lineTxt: $('resRankTxt'), join: $('btnJoin'), nameIn: $('nameIn'), resLink: $('resLink')
+  };
+  const MAX_H = 600;
+  let runs = [], open = false, backTo = null, last = null;
+  try {
+    const raw = JSON.parse(localStorage.getItem('dd_runs') || '[]');
+    if (Array.isArray(raw)) runs = raw.filter(r => r && isFinite(r.h) && r.h > 0).slice(0, 10);
+  } catch (e) { /* 저장소 없이 진행 */ }
+  const saveLocal = () => { try { localStorage.setItem('dd_runs', JSON.stringify(runs)); } catch (e) { /* 무시 */ } };
+  const clean = (id, d) => {      // 다른 사람이 올린 값은 믿지 않고 숫자만 추려 쓴다
+    if (!d) return null;
+    const h = Number(d.h);
+    if (!isFinite(h) || h <= 0 || h > MAX_H) return null;
+    return { id: String(id), h, lv: clamp(Math.round(Number(d.lv)) || 1, 1, TIERS.length), giant: !!d.giant, at: Number(d.at) || 0 };
+  };
+
+  // ----- 전체 랭킹 (Supabase) -----
+  const PUB = { url: 'https://ghfmhgneqpxdbaicjkma.supabase.co', key: 'sb_publishable_AGWOLfTaf2-AMVYK3QTZNQ_oNDfnC6g', host: /(^|\.)onuoz\.github\.io$/ };
+  const P = { on: false, state: 'none', rows: [], id: '', name: '', secret: '', busy: false, failed: false, at: 0 };
+  const cleanName = v => String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 12);
+  function pubInit() {
+    if (!PUB.host.test(location.hostname)) return;
+    try {
+      P.id = localStorage.getItem('dd_pub_id') || ''; P.name = cleanName(localStorage.getItem('dd_name'));
+      P.secret = localStorage.getItem('dd_pub_key') || '';
+      if (!/^[0-9a-f]{32,64}$/.test(P.secret)) {
+        const a = new Uint8Array(24); crypto.getRandomValues(a);
+        P.secret = Array.from(a, b => b.toString(16).padStart(2, '0')).join('');
+        localStorage.setItem('dd_pub_key', P.secret);
+      }
+    } catch (e) { return; }                         // 저장소를 못 쓰면 기기를 구별할 수 없으니 전체 랭킹은 쓰지 않는다
+    P.on = true; P.state = 'wait';
+    pubLoad();
+  }
+  const pubCall = (path, body) => fetch(PUB.url + '/rest/v1/' + path, {
+    method: body ? 'POST' : 'GET', body: body ? JSON.stringify(body) : undefined,
+    headers: Object.assign({ apikey: PUB.key }, body ? { 'Content-Type': 'application/json' } : {})      // 공개 키는 apikey 머리말로만 보낸다
+  }).then(r => r.ok ? r.json() : Promise.reject(r.status));
+  function pubLoad() {
+    P.at = Date.now();
+    return pubCall('degul_scores?select=id,name,h,lv,giant,at&order=h.desc&limit=50').then(list => {
+      const rows = [];
+      for (const d of Array.isArray(list) ? list : []) { const r = clean(d.id, Object.assign({}, d, { at: Date.parse(d.at) })); if (r) { r.name = cleanName(d.name); rows.push(r); } }
+      P.rows = rows.sort((a, b) => b.h - a.h); P.state = 'live'; render();
+    }).catch(() => { if (P.state !== 'live') P.state = 'off'; render(); });       // 표에 닿지 못하면 조용히 내 기록만 쓴다
+  }
+  function pubSend(run) {
+    if (!P.on || P.state !== 'live' || !P.name || P.busy || !run) return;
+    const mine = P.rows.find(r => r.id === P.id);
+    if (mine && mine.h >= run.h && mine.name === P.name) return;                   // 이미 더 좋은 기록이 같은 이름으로 올라가 있다
+    P.busy = true; P.failed = false; render();
+    pubCall('rpc/degul_submit', { p_secret: P.secret, p_name: P.name, p_h: run.h, p_lv: run.lv, p_giant: !!run.giant }).then(res => {
+      const row = Array.isArray(res) ? res[0] : res;
+      if (row && row.id) { P.id = String(row.id); try { localStorage.setItem('dd_pub_id', P.id); } catch (e) { /* 무시 */ } }
+      P.busy = false; return pubLoad();
+    }).catch(() => { P.busy = false; P.failed = true; render(); });
+  }
+  function setName(v) {
+    v = cleanName(v);
+    if (!v) return false;
+    P.name = v; try { localStorage.setItem('dd_name', v); } catch (e) { /* 무시 */ }
+    pubSend(runs[0]); render();
+    return true;
+  }
+
+  // 한 판이 끝날 때마다 불린다
+  function record(run) {
+    runs.push(run); runs.sort((a, b) => b.h - a.h); runs = runs.slice(0, 10); saveLocal();
+    last = run;
+    pubSend(runs[0]); render();
+  }
+  function renderLine() {
+    const run = last;
+    if (!run) { el.line.hidden = true; return; }
+    const lp = runs.indexOf(run) + 1;
+    let txt = lp ? '내 기록 ' + lp + '위' : '내 기록 10위 밖', ask = false;
+    if (P.on && P.state === 'live') {
+      const pos = P.rows.findIndex(r => r.id === P.id) + 1;
+      if (!P.name) { txt = '닉네임을 정하면 전체 랭킹에 올라가요'; ask = true; }
+      else if (P.busy) txt = '전체 랭킹에 올리는 중이에요';
+      else if (P.failed) txt = '전체 랭킹에 올리지 못했어요. 다음 판이 끝나면 다시 올려볼게요';
+      else if (pos) txt = (P.rows[pos - 1].h > run.h + 1e-6 ? '내 최고 기록은 전체 랭킹 ' : '전체 랭킹 ') + pos + '위';
+      else if (P.id) txt = '전체 랭킹 50위 밖이에요';
+    }
+    el.line.hidden = false; el.lineTxt.textContent = txt; el.join.hidden = el.nameIn.hidden = !ask; el.resLink.hidden = P.on;
+  }
+  const two = n => String(n).padStart(2, '0');
+  const fmtDate = at => { const d = new Date(at); return isNaN(d) ? '' : (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + two(d.getHours()) + ':' + two(d.getMinutes()); };
+  function row(pos, label, r, me) {
+    const li = document.createElement('li'), add = (tag, cls, text) => { const n = document.createElement(tag); n.className = cls; if (text !== undefined) n.textContent = text; li.appendChild(n); return n; };
+    if (me) li.className = 'me';
+    add('span', 'pos p' + Math.min(pos, 4), pos);
+    add('span', 'nm', label);
+    if (r.giant && ICON.gianttree) { const im = add('img', 'gt'); im.alt = '대왕 트리까지 굴림'; im.title = '대왕 트리까지 굴림'; im.src = ICON.gianttree; }
+    add('span', 'lv', 'Lv.' + r.lv);
+    add('b', 'ht', fmtM(r.h));
+    return li;
+  }
+  function render() {
+    renderLine();
+    if (!open) return;
+    const frag = document.createDocumentFragment(), live = P.on && P.state === 'live';
+    let title = '전체 랭킹', note, link = false;
+    if (P.on && P.state === 'wait') note = '랭킹을 불러오는 중이에요';
+    else if (live) {
+      P.rows.forEach((r, i) => frag.appendChild(row(i + 1, r.name || '이름 없는 눈사람', r, r.id === P.id)));
+      note = !P.rows.length ? '아직 올라온 기록이 없어요. 한 판 굴려서 첫 번째로 이름을 올려봐요' : '기기마다 가장 좋은 기록 하나가 올라가요. 닉네임과 기록은 누구나 볼 수 있어요';
+    } else {
+      title = '내 기록';
+      runs.forEach((r, i) => frag.appendChild(row(i + 1, fmtDate(r.at), r, r === last)));
+      if (P.on) note = '전체 랭킹에 연결하지 못했어요. 지금은 이 기기에서 굴린 내 기록만 보여요';
+      else { link = true; note = (runs.length ? '여기서는 이 기기에서 굴린 내 기록만 볼 수 있어요. ' : '아직 기록이 없어요. ') + '다른 사람들과 겨루는 전체 랭킹은 아래 주소에서 열려요'; }
+    }
+    el.title.textContent = title;
+    el.list.textContent = ''; el.list.appendChild(frag); el.note.textContent = note;
+    el.link.hidden = !link; el.nameRow.hidden = !live;
+    if (live && document.activeElement !== el.nameIn2) el.nameIn2.value = P.name;
+  }
+  function show() {
+    open = true; backTo = document.activeElement;
+    if (P.on && P.state !== 'wait' && Date.now() - P.at > 15000) pubLoad();        // 열 때마다 새로 읽는다 (15초 안에 읽은 건 그대로 쓴다)
+    el.box.hidden = false; render();
+    $('btnRankClose').focus({ preventScroll: true });
+  }
+  function hide() {
+    if (!open) return;
+    open = false; el.box.hidden = true;
+    if (backTo && backTo.focus) backTo.focus({ preventScroll: true });
+  }
+  el.join.addEventListener('click', () => { if (!setName(el.nameIn.value)) el.nameIn.focus(); });
+  el.nameIn.addEventListener('keydown', e => { if (e.key === 'Enter') el.join.click(); });
+  $('btnName').addEventListener('click', () => { if (!setName(el.nameIn2.value)) el.nameIn2.focus(); });
+  el.nameIn2.addEventListener('keydown', e => { if (e.key === 'Enter') $('btnName').click(); });
+  $('btnRankClose').addEventListener('click', hide);
+  el.box.addEventListener('click', e => { if (e.target === el.box) hide(); });
+  el.box.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+  $('btnRank').addEventListener('click', show);
+  $('btnRank2').addEventListener('click', show);
+  pubInit();
+  return { record, show, hide, isOpen: () => open, pub: () => P };
+})();
+
 // ---------- 3. 무대 ----------
 const canvas = $('stage');
 let renderer;
 try { renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
-catch (e) { $('fatal').hidden = false; $('btnStart').hidden = true; $('btnRank').hidden = true; return; }
+catch (e) { $('fatal').hidden = false; $('btnStart').hidden = true; return; }
 const COARSE = window.matchMedia && matchMedia('(pointer: coarse)').matches;
 let quality = COARSE ? 1 : 2;           // 2 높음, 1 보통, 0 낮음. 느리면 알아서 내려간다
 renderer.shadowMap.enabled = true;
@@ -1013,8 +1163,8 @@ const MOON_DIR = new T.Vector3(-250, 300, -1330).normalize();
   skyGroup.add(moon);
 }
 
-// 땅과 얼음 바다. 섬 → 얼음 바다 → 먼 산 순서로 넓어진다
-const R_ISLAND = 104, R_PLAY = 100, R_SEA = 600, R_WORLD = 800, START = { x: 0, z: 17 };
+// 땅과 얼음 바다. 섬 → 얼음 바다 → 눈 산 두 겹 → 닿을 수 없는 먼 산 순서로 넓어진다
+const R_ISLAND = 134, R_PLAY = 130, R_SEA = 700, R_WORLD = 1000, START = { x: 0, z: 17 };
 {
   const c = document.createElement('canvas'); c.width = c.height = 512;
   const g = c.getContext('2d'), rnd = mulberry32(5);
@@ -1028,25 +1178,25 @@ const R_ISLAND = 104, R_PLAY = 100, R_SEA = 600, R_WORLD = 800, START = { x: 0, 
     }
   }
   const mkTex = rep => { const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rep, rep); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t; };
-  const ground = new T.Mesh(new T.CircleGeometry(R_ISLAND, 96), new T.MeshLambertMaterial({ color: 0xcbd8fc, map: mkTex(9) }));
+  const ground = new T.Mesh(new T.CircleGeometry(R_ISLAND, 112), new T.MeshLambertMaterial({ color: 0xcbd8fc, map: mkTex(12) }));
   ground.rotation.x = -H; ground.receiveShadow = true;
   scene.add(ground);
-  const rim = new T.Mesh(new T.CylinderGeometry(R_ISLAND, R_ISLAND + 2.6, 0.12, 96, 1, true), new T.MeshLambertMaterial({ color: 0xa9b9ea }));
+  const rim = new T.Mesh(new T.CylinderGeometry(R_ISLAND, R_ISLAND + 2.6, 0.12, 112, 1, true), new T.MeshLambertMaterial({ color: 0xa9b9ea }));
   rim.position.y = -0.06; scene.add(rim);
   // 얼음 바다는 섬 아래를 비워 둔 고리 모양이다 (멀리서 봐도 섬 바닥과 겹쳐 깜빡이지 않게)
-  const sea = new T.Mesh(new T.RingGeometry(R_ISLAND + 2.6, 5200, 96, 1), new T.MeshLambertMaterial({ color: 0x6f86dc, map: mkTex(430) }));
+  const sea = new T.Mesh(new T.RingGeometry(R_ISLAND + 2.6, 5200, 112, 1), new T.MeshLambertMaterial({ color: 0x6f86dc, map: mkTex(430) }));
   sea.rotation.x = -H; sea.position.y = -0.12; sea.receiveShadow = true;
   scene.add(sea);
   const b = new Builder();
-  for (let i = 0; i < 70; i++) {       // 얼음 위에 쌓인 눈 자국
-    const a = rnd() * TAU, rr = 114 + Math.sqrt(rnd()) * 470, r = 4 + rnd() * 13;
+  for (let i = 0; i < 110; i++) {      // 얼음 위에 쌓인 눈 자국
+    const a = rnd() * TAU, rr = R_ISLAND + 10 + Math.sqrt(rnd()) * (R_SEA - R_ISLAND - 30), r = 4 + rnd() * 13;
     b.cyl(r, r, 0.06, 0xdfe8ff, { p: [Math.cos(a) * rr, -0.085, Math.sin(a) * rr], r: [0, rnd() * TAU, 0], s: [1, 1, 0.55 + rnd() * 0.5] }, 9);
   }
   const patches = new T.Mesh(b.build().lit, plainMat);
   patches.receiveShadow = true; scene.add(patches);
   const m = new Builder();
   for (let i = 0; i < 30; i++) {       // 닿을 수 없는 아주 먼 산. 배경으로만 서 있다
-    const a = i / 30 * TAU + rnd() * 0.15, rr = 1250 + rnd() * 380, r = 210 + rnd() * 170, h = 150 + rnd() * 210;
+    const a = i / 30 * TAU + rnd() * 0.15, rr = 1520 + rnd() * 420, r = 250 + rnd() * 200, h = 190 + rnd() * 250;
     const x = Math.cos(a) * rr, z = Math.sin(a) * rr;
     m.cone(r, h, 0x2a2f70, { p: [x, h / 2 - 2, z] }, 7);
     m.cone(r * 0.46, h * 0.45, 0x8792d4, { p: [x, h * 0.78 - 2, z] }, 7);
@@ -1059,9 +1209,13 @@ function groundY(x, z) { return -0.12 * clamp((Math.hypot(x, z) - R_ISLAND) / 2.
 
 // ---------- 물건 배치 ----------
 // 판마다 씨앗 숫자를 바꿔 새로 섞는다. 대왕 트리와 출발 자리만 늘 같다.
+const MAX_ITEMS = 5200;
 const items = [], used = {};
 let lrnd = mulberry32(1), tallItems = [], poolItems = [];
 const vcap = tp => Math.ceil(tp.cap / tp.variants) + 3;          // 변형 하나가 가질 수 있는 최대 개수
+// 겹침 검사를 빠르게 하려고 물건을 바둑판 칸에 나눠 담아 둔다
+const CELL = 24, GRID_N = 96, grid = new Map();
+const cellOf = v => Math.floor(v / CELL) + GRID_N / 2;
 function canPlace(x, z, fr, margin, sea, free) {
   const d2 = x * x + z * z;
   if (free) { const hi = R_WORLD - fr - 2; if (d2 > hi * hi) return false; }
@@ -1070,26 +1224,37 @@ function canPlace(x, z, fr, margin, sea, free) {
     const lim = R_PLAY - fr - 1.5;
     if (d2 > lim * lim || Math.hypot(x - START.x, z - START.z) < fr + 1.3) return false;
   }
-  for (const it of items) {
-    const dx = it.x - x, dz = it.z - z, m = it.fr + fr + margin;
-    if (dx * dx + dz * dz < m * m) return false;
+  const reach = fr + margin + 66, c0 = cellOf(x - reach), c1 = cellOf(x + reach), r0 = cellOf(z - reach), r1 = cellOf(z + reach);      // 가장 큰 물건 반지름(산)까지 닿는 칸만 본다
+  for (let c = c0; c <= c1; c++) for (let r = r0; r <= r1; r++) {
+    const list = grid.get(c * GRID_N + r);
+    if (!list) continue;
+    for (let k = 0; k < list.length; k++) {
+      const it = list[k], dx = it.x - x, dz = it.z - z, m = it.fr + fr + margin;
+      if (dx * dx + dz * dz < m * m) return false;
+    }
   }
   return true;
 }
 function put(id, x, z, o = {}) {
   const tp = TYPES[id], s = o.s || (1 + (lrnd() - 0.5) * 0.14), fr = tp.fr * s;
+  if (items.length >= MAX_ITEMS) return null;
   if (!o.force && !canPlace(x, z, fr, o.margin === undefined ? 0.25 : o.margin, tp.sea, o.free)) return null;
+  if (!o.force && !o.free && tp.tier >= 1 && !tp.sea && Math.hypot(x - START.x, z - START.z) < (tp.tier >= 3 ? 9 : 5)) return null;      // 출발 자리 둘레는 작은 것만 둔다
   const v = o.v !== undefined ? o.v : (tp.vnext = ((tp.vnext || 0) + 1) % tp.variants), key = id + ':' + v;
   if ((used[key] || 0) >= vcap(tp)) return null;
   used[key] = (used[key] || 0) + 1;
   const rot = o.rot !== undefined ? o.rot : (tp.face ? (lrnd() - 0.5) * 0.9 : lrnd() * TAU);
   const tx = tp.tilt ? (lrnd() - 0.5) * 2 * tp.tilt : 0, tz = tp.tilt ? (lrnd() - 0.5) * 2 * tp.tilt : 0;
+  const hh = tp.h * s, vr = tp.vr * s;
   const it = {
-    tp, v, x, z, y: tp.sea ? -0.1 : 0, rot, s, fr, need: o.need !== undefined ? o.need : tp.need, gain: o.gain !== undefined ? o.gain : tp.gain, hh: tp.h * s, vr: tp.vr * s,
+    tp, v, x, z, y: tp.sea ? -0.1 : 0, rot, s, fr, need: o.need !== undefined ? o.need : tp.need, gain: o.gain !== undefined ? o.gain : tp.gain, hh, vr,
+    br: Math.hypot(hh * 0.5, vr),                       // 물건을 감싸는 공의 반지름 (그릴지 말지 가릴 때 쓴다)
     q: new T.Quaternion().setFromEuler(new T.Euler(tx, rot, tz, 'YXZ')),
-    state: 0, mi: 0, reg: null, fade: 1, anim: null, st: null, pool: -1, bumpT: -9
+    i: items.length, reg: REGMAP[id][v], state: 0, fade: 1, hid: false, anim: null, st: null, pool: -1, bumpT: -9
   };
   items.push(it);
+  const key2 = cellOf(x) * GRID_N + cellOf(z), cell = grid.get(key2);
+  if (cell) cell.push(it); else grid.set(key2, [it]);
   return it;
 }
 function scatter(ids, n, rMin, rMax, cx = 0, cz = 0, margin) {
@@ -1104,19 +1269,19 @@ const arcP = (cx, cz, rad, d0, d1, n) => Array.from({ length: n }, (_, i) => { c
 const row = (ids, pts) => pts.forEach(([x, z], i) => put(ids[i % ids.length], x, z, { margin: 0.05 }));
 
 function buildLayout(seed) {
-  items.length = 0;
+  items.length = 0; grid.clear();
   for (const k in used) delete used[k];
   lrnd = mulberry32(seed);
   const R = lrnd, rot = R() * TAU, pol = (rad, a) => [Math.cos(a) * rad, Math.sin(a) * rad];
   const ROADS = [0, 1, 2, 3].map(k => [Math.cos(rot + k * H), Math.sin(rot + k * H)]);
-  const clusters = (ids, groups, per, r0, r1, spread, margin) => { for (let g = 0; g < groups; g++) { const [cx, cz] = pol(r0 + R() * (r1 - r0), R() * TAU); scatter(ids, per, 0, spread, cx, cz, margin); } };
+  const clusters = (ids, groups, per, r0, r1, spread, margin) => { for (let g = 0; g < groups; g++) { const [cx, cz] = pol(Math.sqrt(lerp(r0 * r0, r1 * r1, R())), R() * TAU); scatter(ids, per, 0, spread, cx, cz, margin); } };
   put('gianttree', 0, 0, { force: 1, rot: 0, s: 1 });
 
   // ----- 섬 -----
   // 오두막 마을. 집마다 우체통과 마당 장식이 딸려 있다
-  for (let n = 0, t = 0; n < 16 && t < 500; t++) {
-    const [x, z] = pol(52 + R() * 38, R() * TAU), r = (R() - 0.5) * 0.7;
-    if (!put('cabin', x, z, { rot: r, v: n % 3, s: 1, margin: 7 })) continue;
+  for (let n = 0, t = 0; n < 50 && t < 1800; t++) {
+    const [x, z] = pol(48 + R() * 72, R() * TAU), r = (R() - 0.5) * 0.7;
+    if (!put('cabin', x, z, { rot: r, v: n % 3, s: 1, margin: 5.5 })) continue;
     const cs = Math.cos(r), sn = Math.sin(r), loc = (lx, lz) => [x + lx * cs + lz * sn, z - lx * sn + lz * cs];
     put('mailbox', ...loc(2.7, 4.3));
     put(['snowman', 'stree', 'nutcracker'][n % 3], ...loc(-3.2, 4.6));
@@ -1125,122 +1290,156 @@ function buildLayout(seed) {
     if (n % 2) put('wreath', ...loc(4.7, 2.2));
     n++;
   }
-  // 네 갈래 길과 광장 둘레의 가로등
-  for (const [dx, dz] of ROADS) [21, 33, 45, 57, 69, 81].forEach((rad, i) => { const side = i % 2 ? 3.2 : -3.2; put('lamp', dx * rad - dz * side, dz * rad + dx * side, { rot: 0 }); });
+  // 네 갈래 길과 광장 둘레, 섬을 한 바퀴 도는 길의 가로등
+  for (const [dx, dz] of ROADS) [21, 33, 45, 57, 69, 81, 93, 105, 117].forEach((rad, i) => { const side = i % 2 ? 3.2 : -3.2; put('lamp', dx * rad - dz * side, dz * rad + dx * side, { rot: 0 }); });
   for (let k = 0; k < 4; k++) for (const off of [-0.28, 0.28]) put('lamp', ...pol(45, rot + H / 2 + k * H + off), { rot: 0 });
-  // 섬 가장자리의 전나무 숲
-  for (let k = 0; k < 13; k++) { const [cx, cz] = pol(84 + R() * 8, k / 13 * TAU + R() * 0.3); scatter(['pine'], 3 + (k % 3), 0, 8, cx, cz, 0.6); }
-  scatter(['pine'], 9, 32, 62, 0, 0, 3);
+  for (let k = 0; k < 30; k++) put('lamp', ...pol(87, rot + (k + 0.5) / 30 * TAU), { rot: 0 });
+  scatter(['lamp'], 26, 24, 118, 0, 0, 2);
+  // 섬 가장자리의 전나무 숲과 안쪽의 작은 숲
+  for (let k = 0; k < 30; k++) { const [cx, cz] = pol(110 + R() * 10, k / 30 * TAU + R() * 0.15); scatter(['pine'], 4 + (k % 3), 0, 9, cx, cz, 0.6); }
+  clusters(['pine'], 9, 4, 40, 100, 9, 1.5);
+  scatter(['pine'], 14, 30, 104, 0, 0, 3);
   // 장식 트리와 그 밑의 선물
   const treeSpots = [];
-  for (let n = 0, t = 0; n < 22 && t < 800; t++) { const it = put('tree', ...pol(24 + R() * 54, R() * TAU), { margin: 2.6 }); if (it) { n++; treeSpots.push(it); } }
-  // 이글루 마을과 곰 인형
-  const [ix, iz] = pol(36 + R() * 14, R() * TAU);
-  scatter(['igloo'], 7, 0, 15, ix, iz, 2.2);
-  scatter(['teddy'], 6, 0, 17, ix, iz);
-  // 세워 둔 산타 썰매와 순록들
-  for (let t = 0; t < 60; t++) {
-    const [sx, sz] = pol(42 + R() * 18, R() * TAU), sr = R() * TAU, fx = Math.sin(sr), fz = Math.cos(sr);
+  for (let n = 0, t = 0; n < 75 && t < 2400; t++) { const it = put('tree', ...pol(Math.sqrt(lerp(24 * 24, 112 * 112, R())), R() * TAU), { margin: 2.4 }); if (it) { n++; treeSpots.push(it); } }
+  // 이글루 마을 셋과 곰 인형
+  for (let v = 0; v < 3; v++) {
+    const [ix, iz] = pol(36 + R() * 60, rot + v * TAU / 3 + R() * 0.8);
+    scatter(['igloo'], 7, 0, 15, ix, iz, 2.2);
+    scatter(['teddy'], 8, 0, 17, ix, iz);
+  }
+  // 세워 둔 산타 썰매 석 대와 순록들
+  for (let n = 0, t = 0; n < 3 && t < 200; t++) {
+    const [sx, sz] = pol(40 + R() * 66, R() * TAU), sr = R() * TAU, fx = Math.sin(sr), fz = Math.cos(sr);
     if (!put('sleigh', sx, sz, { rot: sr, s: 1, margin: 9 })) continue;
     for (let k = 0; k < 3; k++) for (const side of [-1, 1]) put('reindeer', sx + fx * (3.6 + k * 2.1) + fz * side * 0.95, sz + fz * (3.6 + k * 2.1) - fx * side * 0.95, { rot: sr, margin: 0.05 });
-    break;
+    n++;
   }
-  scatter(['reindeer'], 10, 28, 80, 0, 0, 1.5);
+  scatter(['reindeer'], 37, 26, 122, 0, 0, 1.5);
   // 눈사람 가족
-  for (let n = 0, t = 0; n < 12 && t < 500; t++) {
-    const [x, z] = pol(22 + R() * 54, R() * TAU);
+  for (let n = 0, t = 0; n < 53 && t < 1600; t++) {
+    const [x, z] = pol(Math.sqrt(lerp(20 * 20, 120 * 120, R())), R() * TAU);
     if (put('snowman', x, z, { margin: 1.2 })) { n++; put('minisnow', x + 1.3, z + 0.5); if (n % 2) put('minisnow', x - 1.25, z + 0.7); }
   }
-  scatter(['stree'], 22, 16, 78, 0, 0, 1);
-  scatter(['nutcracker'], 10, 16, 74, 0, 0, 1);
-  scatter(['mailbox'], 4, 20, 56);
+  scatter(['stree'], 93, 15, 122, 0, 0, 1);
+  scatter(['nutcracker'], 33, 15, 120, 0, 0, 1);
+  scatter(['mailbox'], 10, 20, 100);
   // 중간 크기
   for (let i = 0; i < 6; i++) put('biggift', ...pol(8.1, rot + 0.5 + i * TAU / 6));
   for (const tr of treeSpots) { put('gift', tr.x + 1.8, tr.z + 0.95, { margin: 0.05 }); put('gift', tr.x - 1.65, tr.z + 1.2, { margin: 0.05 }); put('biggift', tr.x + 0.3, tr.z + 2.45, { margin: 0.05 }); }
-  scatter(['minisnow'], 14, 12, 60);
-  scatter(['teddy'], 12, 10, 56);
-  scatter(['biggift'], 12, 12, 60);
-  scatter(['sled'], 12, 14, 64);
-  scatter(['wreath'], 8, 12, 60);
+  scatter(['minisnow'], 26, 12, 110);
+  scatter(['teddy'], 36, 10, 110);
+  scatter(['sled'], 38, 12, 116);
+  scatter(['wreath'], 25, 12, 110);
   // 작은 선물류
   for (let i = 0; i < 10; i++) put('gift', ...pol(6.75, rot + i * TAU / 10), { margin: 0.05 });
-  scatter(['gift'], 22, 8, 46);
-  scatter(['stocking'], 18, 7, 42);
-  scatter(['ginger'], 14, 6, 44);
-  scatter(['bell'], 14, 8, 44);
-  scatter(['cocoa'], 18, 7, 44);
+  scatter(['gift'], 50, 7, 46); scatter(['gift'], 40, 46, 120);
+  scatter(['stocking'], 36, 6, 46); scatter(['stocking'], 24, 46, 118);
+  scatter(['ginger'], 38, 6, 50); scatter(['ginger'], 23, 50, 118);
+  scatter(['bell'], 38, 7, 50); scatter(['bell'], 23, 50, 118);
+  scatter(['cocoa'], 36, 6, 50); scatter(['cocoa'], 24, 50, 118);
   for (const [dx, dz] of ROADS) for (let i = 0; i < 6; i++) put(i % 2 ? 'bell' : 'ginger', dx * (25 + i * 3.2), dz * (25 + i * 3.2), { margin: 0.05 });
-  // 사탕 길. 출발점에서 따라가기 좋게 줄지어 놓는다
-  const bend = (R() - 0.5) * 5;
+  // 사탕 길. 출발점에서 따라가기 좋게 줄지어 놓고, 섬 곳곳에 듬뿍 뿌린다
+  const bend = (R() - 0.5) * 5, small = ['candy', 'cookie', 'ornament', 'cane'];
   row(['candy'], lineP(0, 15.2, bend * 0.4, 9.4, 6));
   row(['candy', 'cookie'], arcP(0, 0, 10.6, 25 + R() * 30, 125 + R() * 30, 16));
   row(['ornament'], lineP(2.2, 17 + bend * 0.2, 15, 17 + bend, 9));
   row(['cane'], lineP(-2.2, 17 - bend * 0.2, -15, 17 - bend, 9));
   row(['cookie', 'candy'], arcP(0, 17, 5.2, 20, 160, 9));
-  scatter(['candy', 'cookie', 'ornament', 'cane'], 104, 4, 30, 0, 12);
-  scatter(['candy', 'cookie', 'ornament', 'cane'], 36, 30, 62);
-  for (let k = 0; k < 3; k++) { const [cx, cz] = pol(18 + R() * 24, R() * TAU); row(['candy'], arcP(cx, cz, 2.3, 0, 315, 8)); }
-  for (const [dx, dz] of ROADS) row(['candy'], lineP(dx * 13.5 - dz * 1.4, dz * 13.5 + dx * 1.4, dx * 23 - dz * 1.4, dz * 23 + dx * 1.4, 7));
+  row(['candy', 'ornament'], arcP(0, 17, 8.4, 200, 340, 12));
+  scatter(small, 250, 3, 30, 0, 12);
+  scatter(small, 230, 30, 70);
+  scatter(small, 150, 70, 124);
+  for (let k = 0; k < 12; k++) { const [cx, cz] = pol(14 + R() * 100, R() * TAU); row(['candy'], arcP(cx, cz, 2.3, 0, 315, 8)); }
+  for (const [dx, dz] of ROADS) row(['candy', 'cane'], lineP(dx * 13.5 - dz * 1.4, dz * 13.5 + dx * 1.4, dx * 23 - dz * 1.4, dz * 23 + dx * 1.4, 8));
   // 섬 둘레의 사탕 울타리
-  for (let i = 0; i < 96; i++) put('post', ...pol(99, i / 96 * TAU), { force: 1, s: 1 });
+  for (let i = 0; i < 125; i++) put('post', ...pol(129, i / 125 * TAU), { force: 1, s: 1 });
 
   // ----- 섬 밖 얼음 바다 ----- 큰 것부터 자리를 잡고 작은 것이 사이를 채운다
-  scatter(['castle'], 6, 440, 570, 0, 0, 50);
-  clusters(['megaberg'], 6, 3, 420, 560, 80, 12);
-  scatter(['lighthouse'], 8, 300, 500, 0, 0, 40);
-  clusters(['tallship'], 3, 3, 290, 470, 70, 12); scatter(['tallship'], 1, 300, 480, 0, 0, 20);
-  clusters(['icespire'], 3, 5, 330, 500, 60, 8);
-  clusters(['bigberg'], 8, 3, 240, 440, 52, 8);
-  scatter(['windmill'], 14, 170, 400, 0, 0, 14);
-  clusters(['iceberg'], 7, 4, 160, 330, 34, 4);
-  clusters(['boat'], 2, 4, 128, 165, 26, 4); scatter(['boat'], 6, 170, 340, 0, 0, 6);
-  clusters(['icehut'], 6, 4, 124, 220, 14, 2);
-  clusters(['icechunk'], 8, 5, 122, 230, 22, 1.5); scatter(['icechunk'], 6, 118, 250, 0, 0, 2);
-  // ----- 바다 끝의 눈 산 -----
-  // 산은 크기가 제각각이다. 작은 산은 레벨 11이 되자마자 붙고, 큰 산은 더 커져야 붙는다
-  for (let i = 0; i < 22; i++) { const s = 0.85 + R() * 0.4; put('mountain', ...pol(668 + R() * 52, i / 22 * TAU + R() * 0.12), { force: 1, s, need: 34 * Math.pow(Math.max(1, s), 1.6), gain: 5200 * s * s * s }); }
+  scatter(['castle'], 18, 520, 680, 0, 0, 34);
+  clusters(['megaberg'], 18, 3, 480, 670, 80, 10);
+  scatter(['lighthouse'], 26, 320, 610, 0, 0, 26);
+  clusters(['tallship'], 8, 3, 320, 590, 70, 10); scatter(['tallship'], 8, 300, 600, 0, 0, 16);
+  clusters(['icespire'], 10, 5, 350, 630, 60, 7);
+  clusters(['bigberg'], 26, 3, 250, 530, 52, 7); scatter(['bigberg'], 2, 250, 500, 0, 0, 8);
+  scatter(['windmill'], 45, 195, 490, 0, 0, 11);
+  clusters(['iceberg'], 24, 4, 185, 410, 34, 4);
+  clusters(['boat'], 6, 4, 150, 205, 26, 4); scatter(['boat'], 21, 200, 430, 0, 0, 6);
+  clusters(['icehut'], 20, 4, 148, 275, 14, 2);
+  clusters(['icechunk'], 26, 5, 146, 285, 22, 1.5); scatter(['icechunk'], 20, 144, 300, 0, 0, 2);
+  // ----- 바다 끝의 눈 산 두 겹 ----- 산은 크기가 제각각이다. 작은 산은 레벨 11이 되자마자 붙고, 큰 산은 더 커져야 붙는다
+  for (let ring = 0; ring < 2; ring++) for (let i = 0; i < 30; i++) {
+    const s = 0.85 + R() * 0.4;
+    put('mountain', ...pol((ring ? 888 : 772) + R() * 32, (i + ring * 0.5) / 30 * TAU + R() * 0.1), { force: 1, s, need: 34 * Math.pow(Math.max(1, s), 1.6), gain: TYPES.mountain.gain * s * s * s });
+  }
 }
 
 // ---------- 인스턴스 메시 ----------
+// 물건마다 자기 행렬을 MATS에 따로 들고 있고, 프레임마다 화면에 들어오고 눈에 보일 만큼 큰 것만 골라 그릴 목록에 채운다.
+// 물건이 수천 개여도 한 번에 그리는 건 화면에 보이는 몇백 개뿐이다.
 const GEO = {};
 function getGeo(tp, v) {
   const k = tp.id + ':' + v;
   return GEO[k] || (GEO[k] = MAKE[tp.id](v).build(tp.scale));
 }
+const MATS = new Float32Array(MAX_ITEMS * 16);
 const REG = [], REGMAP = {};
 for (const tp of TYPE_LIST) {
   REGMAP[tp.id] = [];
   for (let v = 0; v < tp.variants; v++) {
     const geo = getGeo(tp, v), n = vcap(tp);
-    const mk = (g, mat, shadow) => {
-      const fade = new T.InstancedBufferAttribute(new Float32Array(n).fill(1), 1); fade.setUsage(T.DynamicDrawUsage);
+    const im = new T.InstancedBufferAttribute(new Float32Array(n * 16), 16), fade = new T.InstancedBufferAttribute(new Float32Array(n).fill(1), 1);
+    im.setUsage(T.DynamicDrawUsage); fade.setUsage(T.DynamicDrawUsage);
+    const mk = (g, mat, shadow) => {                    // 빛 받는 부분과 스스로 빛나는 부분이 같은 인스턴스 버퍼를 나눠 쓴다
       g.setAttribute('aFade', fade);
       const m = new T.InstancedMesh(g, mat, n);
-      m.instanceMatrix.setUsage(T.DynamicDrawUsage); m.frustumCulled = false; m.castShadow = shadow; m.count = 0;
+      m.instanceMatrix = im; m.frustumCulled = false; m.castShadow = shadow; m.count = 0;
       scene.add(m); return m;
     };
-    const e = { lit: mk(geo.lit, tp.nofog ? litFar : litMat, true), glow: geo.glow ? mk(geo.glow, glowMat, false) : null, n: 0, dirty: true, fdirty: true };
+    const e = { lit: mk(geo.lit, tp.nofog ? litFar : litMat, true), glow: geo.glow ? mk(geo.glow, glowMat, false) : null, im, fade, n: 0 };
     REG.push(e); REGMAP[tp.id].push(e);
   }
 }
 const _mA = new T.Matrix4(), _pA = new T.Vector3(), _qA = new T.Quaternion(), _sA = new T.Vector3();
-function setInst(it, m) { const e = it.reg; e.lit.setMatrixAt(it.mi, m); if (e.glow) e.glow.setMatrixAt(it.mi, m); e.dirty = true; }
+function setInst(it, m) { m.toArray(MATS, it.i * 16); }
 function writeIdle(it) { setInst(it, _mA.compose(_pA.set(it.x, it.y, it.z), it.q, _sA.set(it.s, it.s, it.s))); }
-function setFade(it, f) {
-  const e = it.reg; it.fade = f;
-  e.lit.geometry.attributes.aFade.array[it.mi] = f;
-  if (e.glow) e.glow.geometry.attributes.aFade.array[it.mi] = f;
-  e.fdirty = true;
-}
-function flushInst() {
-  for (const e of REG) {
-    if (e.dirty) { e.lit.instanceMatrix.needsUpdate = true; if (e.glow) e.glow.instanceMatrix.needsUpdate = true; e.dirty = false; }
-    if (e.fdirty) { e.lit.geometry.attributes.aFade.needsUpdate = true; if (e.glow) e.glow.geometry.attributes.aFade.needsUpdate = true; e.fdirty = false; }
+function setFade(it, f) { it.fade = f; }
+// 화면에 들어오고(그림자가 드리울 여유 포함) 한두 픽셀보다 크게 보이는 물건만 골라 인스턴스 버퍼에 채운다
+const _frustum = new T.Frustum(), _pm = new T.Matrix4();
+let PXF = 800, shownItems = 0;                          // PXF: 1m 거리에서 1m가 차지하는 픽셀 수 (resize에서 갱신)
+function drawItems(minPx) {
+  _frustum.setFromProjectionMatrix(_pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+  const P = _frustum.planes, cx = camera.position.x, cy = camera.position.y, cz = camera.position.z, k2 = PXF * PXF / (minPx * minPx);
+  for (const e of REG) e.n = 0;
+  let shown = 0;
+  for (let i = 0, n = items.length; i < n; i++) {
+    const it = items[i];
+    if (it.hid) continue;
+    const o = i * 16, moved = it.state === 1 || it.anim !== null;
+    const rad = it.state === 1 ? it.br * it.st.k * it.st.e : it.br;
+    const px = moved ? MATS[o + 12] : it.x, py = moved ? MATS[o + 13] : it.y + it.hh * 0.5, pz = moved ? MATS[o + 14] : it.z;
+    const dx = px - cx, dy = py - cy, dz = pz - cz;
+    if (rad * rad * k2 < dx * dx + dy * dy + dz * dz) continue;      // 너무 작게 보여서 안 그린다
+    const rr = -rad * 1.8;
+    let p = 0;
+    for (; p < 6; p++) { const pl = P[p], nn = pl.normal; if (nn.x * px + nn.y * py + nn.z * pz + pl.constant < rr) break; }
+    if (p < 6) continue;                                             // 화면 밖
+    const e = it.reg, a = e.im.array, t = e.n * 16;
+    for (let j = 0; j < 16; j++) a[t + j] = MATS[o + j];
+    e.fade.array[e.n++] = it.fade;
+    shown++;
   }
+  for (const e of REG) {
+    const n = e.n;
+    e.lit.count = n; if (e.glow) e.glow.count = n;
+    if (n) { e.im.addUpdateRange(0, n * 16); e.im.needsUpdate = true; e.fade.addUpdateRange(0, n); e.fade.needsUpdate = true; }
+  }
+  shownItems = shown;
 }
 
 // 가로등과 창문 아래 눈밭에 번지는 따뜻한 불빛
-const pools = new T.InstancedMesh(new T.PlaneGeometry(1, 1).rotateX(-H), new T.MeshBasicMaterial({ map: glowTex, color: 0xffd27a, transparent: true, opacity: 0.62, depthWrite: false }), 72);
+const POOL_N = 190;
+const pools = new T.InstancedMesh(new T.PlaneGeometry(1, 1).rotateX(-H), new T.MeshBasicMaterial({ map: glowTex, color: 0xffd27a, transparent: true, opacity: 0.62, depthWrite: false }), POOL_N);
 pools.frustumCulled = false; pools.renderOrder = 2; pools.count = 0;
 scene.add(pools);
 function setPool(it, on) {
@@ -1248,31 +1447,16 @@ function setPool(it, on) {
   pools.setMatrixAt(it.pool, _mA.compose(_pA.set(it.x + tp.poolZ * sn, it.y + 0.06, it.z + tp.poolZ * cs), _qA.identity(), _sA.set(d, 1, d)));
   pools.instanceMatrix.needsUpdate = true;
 }
-// 배치가 끝난 물건들에 인스턴스 자리를 나눠 준다
+// 배치가 끝난 물건들 가운데 키 큰 것과 불빛이 있는 것을 따로 추려 둔다
 function assignInstances() {
-  for (const e of REG) e.n = 0;
-  for (const it of items) { const e = REGMAP[it.tp.id][it.v]; it.reg = e; it.mi = e.n++; }
-  for (const e of REG) {
-    e.lit.count = e.n; e.lit.geometry.attributes.aFade.array.fill(1);
-    if (e.glow) { e.glow.count = e.n; e.glow.geometry.attributes.aFade.array.fill(1); }
-    e.dirty = e.fdirty = true;
-  }
   tallItems = items.filter(it => it.hh > 1.4);
-  poolItems = items.filter(it => it.tp.pool).slice(0, 72);
+  poolItems = items.filter(it => it.tp.pool).slice(0, POOL_N);
   for (const it of items) it.pool = -1;
   poolItems.forEach((it, i) => { it.pool = i; });
   pools.count = poolItems.length;
 }
 // 판 도중에 새로 떨어지는 물건 (산타가 떨어뜨리는 선물)
-function spawnItem(id, x, z, o) {
-  const it = put(id, x, z, Object.assign({ margin: 0.1, free: 1 }, o));
-  if (!it) return null;
-  const e = REGMAP[id][it.v];
-  it.reg = e; it.mi = e.n++;
-  e.lit.count = e.n; if (e.glow) e.glow.count = e.n;
-  setFade(it, 1);
-  return it;
-}
+function spawnItem(id, x, z, o) { return put(id, x, z, Object.assign({ margin: 0.1, free: 1 }, o)); }
 const starGlow = new T.Sprite(new T.SpriteMaterial({ map: glowTex, color: 0xffd76a, blending: T.AdditiveBlending, depthWrite: false, fog: false }));
 starGlow.position.set(0, 15.75, 0); starGlow.scale.setScalar(11);
 scene.add(starGlow);
@@ -1303,7 +1487,6 @@ const snowPts = (() => {
 })();
 
 // 물건 아이콘. 실제 3D 모델을 작은 그림으로 한 번씩 찍어 둔다
-const ICON = {};
 function makeIcons(extra) {                 // extra: [이름, 물체, 물체를 감싸는 상자] 목록 (물건 말고 따로 찍을 것)
   let r2;
   try { r2 = new T.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); } catch (e) { return; }
@@ -1335,7 +1518,8 @@ function resize() {
   renderer.setSize(w, h, false);
   viewAspect = w / h;
   camera.fov = viewAspect < 1 ? lerp(46, 62, clamp((1 - viewAspect) / 0.55, 0, 1)) : 46;      // 세로 화면에서는 시야를 넓힌다
-  snowMat.uniforms.uPx.value = renderer.getDrawingBufferSize(new T.Vector2()).y / (2 * Math.tan(camera.fov * PI / 360)) * 0.0065;
+  PXF = renderer.getDrawingBufferSize(new T.Vector2()).y / (2 * Math.tan(camera.fov * PI / 360));
+  snowMat.uniforms.uPx.value = PXF * 0.0065;
 }
 function applyQuality() {
   const dpr = window.devicePixelRatio || 1;
@@ -1516,7 +1700,7 @@ const santa = (() => {
   icon.rotation.y = -1.05; icon.updateMatrixWorld(true);
   return {
     root, deer, icon, on: false, low: false, real: false, t: 0, dur: 14, dir: 1, az: 0, wait: 5, n: 0, shown: 0, bell: 0, puff: 0, drops: 0,
-    caught: false, st: null, orb: 0, oa: 0, told: false, tellT: 0, x0: 0, x1: 0, z0: 0, zb: 0, y0: 0, sc: 1
+    caught: false, st: null, orb: 0, oa: 0, head: 0, told: false, tellT: 0, x0: 0, x1: 0, z0: 0, zb: 0, y0: 0, sc: 1
   };
 })();
 makeIcons([['santa', santa.icon, new T.Box3().setFromObject(santa.icon)]]);
@@ -1808,242 +1992,6 @@ canvas.addEventListener('pointermove', e => {
 for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(ev, e => { if (e.pointerId === input.pid) dropStick(); });
 canvas.addEventListener('contextmenu', e => e.preventDefault());
 
-// ---------- 랭킹 ----------
-// 두 가지를 보여 준다.
-//  내 기록: 이 기기에 저장되는 내 상위 10판
-//  함께 굴린 사람들: 이 게임을 같이 쓰는 사람들의 최고 기록. Claude가 제공하는 공유 저장소(db)가 있을 때만 켜진다.
-//    scores/<사용자 id> 문서 하나에 그 사람의 최고 기록만 둔다. 이름은 저장하지 않고 볼 때마다 프로필에서 읽는다.
-//  GitHub Pages(onuoz.github.io)에 올린 판에서는 같은 자리에 Supabase 표 하나를 공개 랭킹으로 쓴다. 이쪽은 닉네임을 직접 정한다.
-const Rank = (() => {
-  const el = {
-    box: $('rank'), tabs: $('rankTabs'), tabAll: $('tabAll'), tabMine: $('tabMine'), list: $('rankList'), note: $('rankNote'),
-    line: $('resRankLine'), lineTxt: $('resRankTxt'), join: $('btnJoin'), nameIn: $('nameIn'), nameRow: $('rankNameRow'), nameIn2: $('nameIn2')
-  };
-  const MAX_H = 600;
-  let runs = [], agreed = false, open = false, tab = 'all', seq = 0, backTo = null;
-  try {
-    const raw = JSON.parse(localStorage.getItem('dd_runs') || '[]');
-    if (Array.isArray(raw)) runs = raw.filter(r => r && isFinite(r.h) && r.h > 0).slice(0, 10);
-    agreed = localStorage.getItem('dd_rank_ok') === '1';
-  } catch (e) { /* 저장소 없이 진행 */ }
-  const saveLocal = () => { try { localStorage.setItem('dd_runs', JSON.stringify(runs)); localStorage.setItem('dd_rank_ok', agreed ? '1' : '0'); } catch (e) { /* 무시 */ } };
-
-  // 공유 랭킹 상태. state: none(이 화면엔 없음) wait(연결 중) live(받는 중) off(쓸 수 없음) down(끊김)
-  const S = { state: 'none', slow: false, db: null, user: null, uid: null, canWrite: null, rows: [], mine: null, mineKnown: false, pending: null, writing: false, failed: '', last: null, timer: 0 };
-  const clean = (id, d) => {      // 다른 사람이 쓴 값은 믿지 않고 숫자만 추려 쓴다
-    if (!d) return null;
-    const h = Number(d.h);
-    if (!isFinite(h) || h <= 0 || h > MAX_H) return null;
-    return { id: String(id), h, lv: clamp(Math.round(Number(d.lv)) || 1, 1, TIERS.length), giant: !!d.giant, at: Number(d.at) || 0 };
-  };
-
-  // ----- GitHub Pages용 공개 랭킹 -----
-  // 표 degul_scores는 누구나 읽을 수 있고, 쓰기는 degul_submit 함수로만 한다. 기기마다 만든 비밀값으로 자기 줄만 고칠 수 있다.
-  const PUB = { url: 'https://ghfmhgneqpxdbaicjkma.supabase.co', key: 'sb_publishable_AGWOLfTaf2-AMVYK3QTZNQ_oNDfnC6g', host: /(^|\.)onuoz\.github\.io$/ };
-  const P = { on: false, state: 'none', rows: [], id: '', name: '', secret: '', busy: false, failed: false, at: 0 };
-  const cleanName = v => String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 12);
-  const pubLive = () => P.on && P.state !== 'off';
-  function pubInit() {
-    if ((window.claude && typeof window.claude.use === 'function') || !PUB.host.test(location.hostname)) return;
-    try {
-      P.id = localStorage.getItem('dd_pub_id') || ''; P.name = cleanName(localStorage.getItem('dd_name'));
-      P.secret = localStorage.getItem('dd_pub_key') || '';
-      if (!/^[0-9a-f]{32,64}$/.test(P.secret)) {
-        const a = new Uint8Array(24); crypto.getRandomValues(a);
-        P.secret = Array.from(a, b => b.toString(16).padStart(2, '0')).join('');
-        localStorage.setItem('dd_pub_key', P.secret);
-      }
-    } catch (e) { return; }                         // 저장소를 못 쓰면 기기를 구별할 수 없으니 공개 랭킹은 쓰지 않는다
-    P.on = true; P.state = 'wait';
-    pubLoad();
-  }
-  const pubCall = (path, body) => fetch(PUB.url + '/rest/v1/' + path, {
-    method: body ? 'POST' : 'GET', body: body ? JSON.stringify(body) : undefined,
-    headers: Object.assign({ apikey: PUB.key, Authorization: 'Bearer ' + PUB.key }, body ? { 'Content-Type': 'application/json' } : {})
-  }).then(r => r.ok ? r.json() : Promise.reject(r.status));
-  function pubLoad() {
-    P.at = Date.now();
-    return pubCall('degul_scores?select=id,name,h,lv,giant,at&order=h.desc&limit=50').then(list => {
-      const rows = [];
-      for (const d of Array.isArray(list) ? list : []) { const r = clean(d.id, Object.assign({}, d, { at: Date.parse(d.at) })); if (r) { r.name = cleanName(d.name); rows.push(r); } }
-      P.rows = rows.sort((a, b) => b.h - a.h); P.state = 'live'; render();
-    }).catch(() => { if (P.state !== 'live') P.state = 'off'; render(); });       // 표가 없거나 막혀 있으면 조용히 내 기록만 쓴다
-  }
-  function pubSend(run) {
-    if (!P.on || P.state !== 'live' || !P.name || P.busy || !run) return;
-    const mine = P.rows.find(r => r.id === P.id);
-    if (mine && mine.h >= run.h && mine.name === P.name) return;                   // 이미 더 좋은 기록이 같은 이름으로 올라가 있다
-    P.busy = true; P.failed = false; render();
-    pubCall('rpc/degul_submit', { p_secret: P.secret, p_name: P.name, p_h: run.h, p_lv: run.lv, p_giant: !!run.giant }).then(res => {
-      const row = Array.isArray(res) ? res[0] : res;
-      if (row && row.id) { P.id = String(row.id); try { localStorage.setItem('dd_pub_id', P.id); } catch (e) { /* 무시 */ } }
-      P.busy = false; return pubLoad();
-    }).catch(() => { P.busy = false; P.failed = true; render(); });
-  }
-  function setName(v) {
-    v = cleanName(v);
-    if (!v) return false;
-    P.name = v; try { localStorage.setItem('dd_name', v); } catch (e) { /* 무시 */ }
-    pubSend(runs[0]); render();
-    return true;
-  }
-
-  function connect() {
-    const c = window.claude;
-    if (!c || typeof c.use !== 'function') return;
-    S.state = 'wait';
-    S.timer = setTimeout(() => { if (S.state === 'wait') { S.slow = true; render(); } }, 10000);
-    Promise.all([c.use('db'), c.use('user')]).then(async ([db, user]) => {
-      if (!db) { S.state = 'off'; clearTimeout(S.timer); render(); return; }
-      S.db = db; S.user = user;
-      if (user) { S.uid = await user.id(); S.canWrite = await user.can('data.write'); }
-      listen();
-    }).catch(() => { S.state = 'off'; clearTimeout(S.timer); render(); });
-  }
-  function listen() {
-    try {
-      S.db.collection('scores').orderBy('h', 'desc').limit(50).onSnapshot(snap => {
-        const rows = [];
-        for (const d of snap.docs) { const r = clean(d.id, d.data()); if (r) rows.push(r); }
-        S.rows = rows.sort((a, b) => b.h - a.h);
-        S.state = 'live'; S.slow = false; clearTimeout(S.timer);
-        render();
-      }, () => { S.state = 'down'; clearTimeout(S.timer); render(); });
-      if (S.uid) S.db.doc('scores/' + S.uid).onSnapshot(snap => {
-        S.mine = snap.exists ? clean(snap.id, snap.data()) : null;
-        if (!(snap.metadata && snap.metadata.fromCache)) S.mineKnown = true;      // 저장소가 확인해 준 값일 때만 믿고 덮어쓴다
-        flush(); render();
-      }, () => { /* 내 문서를 못 읽으면 올리지 않는다 */ });
-    } catch (e) { S.state = 'down'; clearTimeout(S.timer); render(); }
-  }
-  async function flush() {
-    if (!S.db || !S.uid || S.writing || !S.pending || !S.mineKnown || !agreed || S.canWrite === false) return;
-    const c = S.pending; S.pending = null;
-    if (S.mine && S.mine.h >= c.h) { render(); return; }          // 이미 더 좋은 기록이 올라가 있다
-    S.writing = true; render();
-    const ref = S.db.doc('scores/' + S.uid), body = { h: c.h, lv: c.lv, giant: c.giant, at: c.at, v: 1 };
-    try {
-      try { await ref.set(body); }
-      catch (e) {
-        if (!e || e.code !== 'unavailable') throw e;
-        await new Promise(r => setTimeout(r, 500 + Math.random() * 900));
-        await ref.set(body);
-      }
-      S.failed = '';
-    } catch (e) {
-      const code = e && e.code;
-      if (code === 'invalid_argument' || code === 'not_granted') S.canWrite = false;      // 이 사람은 보기 전용
-      else if (!S.pending || c.h > S.pending.h) S.pending = c;                              // 다음 판이 끝날 때 다시 시도
-      S.failed = code === 'quota_exceeded' ? 'full' : 'fail';
-    }
-    S.writing = false; render();
-  }
-
-  // 한 판이 끝날 때마다 불린다
-  function record(run) {
-    runs.push(run); runs.sort((a, b) => b.h - a.h); runs = runs.slice(0, 10); saveLocal();
-    S.last = run;
-    if (S.db && S.uid && S.canWrite !== false && (!S.pending || run.h > S.pending.h)) S.pending = run;
-    flush(); pubSend(runs[0]); render();
-  }
-  function renderLine() {
-    const run = S.last;
-    if (!run) { el.line.hidden = true; return; }
-    const lp = runs.indexOf(run) + 1, local = lp ? '내 기록 ' + lp + '위' : '내 기록 10위 밖';
-    let txt = local, join = false, ask = false;
-    if (pubLive() && P.state === 'live') {
-      const pos = P.rows.findIndex(r => r.id === P.id) + 1;
-      if (!P.name) { txt = '닉네임을 정하면 랭킹에 올라가요'; join = ask = true; }
-      else if (P.busy) txt = '랭킹에 올리는 중이에요';
-      else if (P.failed) txt = '랭킹에 올리지 못했어요. 다음 판이 끝나면 다시 올려볼게요';
-      else if (pos) txt = (P.rows[pos - 1].h > run.h + 1e-6 ? '내 최고 기록은 랭킹 ' : '랭킹 ') + pos + '위';
-      else if (P.id) txt = '랭킹 50위 밖이에요';
-    } else if (S.db && S.uid) {
-      if (S.canWrite === false) txt = '보기 전용이라 랭킹에는 안 올라가요';
-      else if (!agreed) { txt = '이 기록을 랭킹에 올릴 수 있어요'; join = true; }
-      else if (S.writing || (S.pending && !S.mineKnown)) txt = '랭킹에 올리는 중이에요';
-      else if (S.failed) txt = S.failed === 'full' ? '랭킹이 가득 차서 올리지 못했어요' : '랭킹에 올리지 못했어요. 다음 판이 끝나면 다시 올려볼게요';
-      else if (S.mine) {
-        const pos = S.rows.findIndex(r => r.id === S.uid) + 1;
-        txt = !pos ? '랭킹 50위 밖이에요' : (S.mine.h > run.h + 1e-6 ? '내 최고 기록은 랭킹 ' : '랭킹 ') + pos + '위';
-      }
-    }
-    el.line.hidden = false; el.lineTxt.textContent = txt; el.join.hidden = !join; el.nameIn.hidden = !ask;
-  }
-  const two = n => String(n).padStart(2, '0');
-  const fmtDate = at => { const d = new Date(at); return isNaN(d) ? '' : (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + two(d.getHours()) + ':' + two(d.getMinutes()); };
-  function row(pos, label, r, prof, me) {
-    const li = document.createElement('li'), add = (tag, cls, text) => { const n = document.createElement(tag); n.className = cls; if (text !== undefined) n.textContent = text; li.appendChild(n); return n; };
-    if (me) li.className = 'me';
-    add('span', 'pos p' + Math.min(pos, 4), pos);
-    if (prof && prof.avatarUrl) { const im = add('img', 'av'); im.alt = ''; im.src = prof.avatarUrl; }
-    add('span', 'nm', label);
-    if (r.giant && ICON.gianttree) { const im = add('img', 'gt'); im.alt = '대왕 트리까지 굴림'; im.title = '대왕 트리까지 굴림'; im.src = ICON.gianttree; }
-    add('span', 'lv', 'Lv.' + r.lv);
-    add('b', 'ht', fmtM(r.h));
-    return li;
-  }
-  async function render() {
-    renderLine();
-    if (!open) return;
-    const my = ++seq, pub = pubLive(), shared = S.state !== 'none' || pub, frag = document.createDocumentFragment();
-    let note;
-    el.tabs.hidden = !shared;
-    el.tabAll.setAttribute('aria-selected', tab === 'all'); el.tabMine.setAttribute('aria-selected', tab === 'mine');
-    if (tab === 'mine' || !shared) {
-      runs.forEach((r, i) => frag.appendChild(row(i + 1, fmtDate(r.at), r, null, r === S.last)));
-      note = runs.length ? '이 기기에서 굴린 기록 가운데 상위 10개예요' : '아직 기록이 없어요. 한 판 굴리면 여기에 남아요';
-    } else if (pub) {
-      if (P.state === 'wait') note = '랭킹을 불러오는 중이에요';
-      else {
-        P.rows.forEach((r, i) => frag.appendChild(row(i + 1, r.name || '이름 없는 눈사람', r, null, r.id === P.id)));
-        note = !P.rows.length ? '아직 올라온 기록이 없어요. 한 판 굴려서 첫 번째로 이름을 올려봐요' : '닉네임과 기록은 이 게임을 여는 모든 사람에게 보여요';
-      }
-    } else if (S.state === 'wait') note = S.slow ? '랭킹에 아직 연결되지 않았어요. 잠시 뒤에 다시 열어봐요' : '랭킹을 불러오는 중이에요';
-    else if (S.state === 'off') note = '함께 보는 랭킹은 지금 열 수 없어요. 내 기록은 그대로 볼 수 있어요';
-    else if (S.state === 'down') note = '랭킹 연결이 끊겼어요. 페이지를 새로 열면 다시 이어져요';
-    else {
-      let ps = {};
-      if (S.user && S.rows.length) { try { ps = await S.user.profiles(S.rows.map(r => r.id)) || {}; } catch (e) { ps = {}; } }
-      if (my !== seq) return;                       // 그사이 더 새로운 그리기가 시작됐다
-      S.rows.forEach((r, i) => { const p = ps[r.id], me = r.id === S.uid; frag.appendChild(row(i + 1, (p && p.name) || (me ? '나' : '이름 없는 눈사람'), r, p, me)); });
-      note = !S.rows.length ? '아직 올라온 기록이 없어요' + (S.canWrite === false ? '' : '. 한 판 굴려서 첫 번째로 이름을 올려봐요')
-        : S.canWrite === false ? '지금은 보기 전용이에요. 기록을 올리려면 이 게임을 고칠 수 있는 권한으로 초대받아야 해요'
-        : '랭킹에 올리면 Claude 프로필 이름과 기록이 이 게임을 여는 사람들에게 보여요';
-    }
-    el.list.textContent = ''; el.list.appendChild(frag); el.note.textContent = note;
-    el.nameRow.hidden = !(pub && P.state === 'live' && tab === 'all');
-    if (!el.nameRow.hidden && document.activeElement !== el.nameIn2) el.nameIn2.value = P.name;
-  }
-  function show(which) {
-    open = true; tab = which || ((S.state === 'none' || S.state === 'off') && !pubLive() ? 'mine' : 'all');
-    if (pubLive() && Date.now() - P.at > 15000) pubLoad();
-    backTo = document.activeElement;
-    el.box.hidden = false; render();
-    $('btnRankClose').focus({ preventScroll: true });
-  }
-  function hide() {
-    if (!open) return;
-    open = false; el.box.hidden = true;
-    if (backTo && backTo.focus) backTo.focus({ preventScroll: true });
-  }
-  el.tabAll.addEventListener('click', () => { tab = 'all'; render(); });
-  el.tabMine.addEventListener('click', () => { tab = 'mine'; render(); });
-  el.join.addEventListener('click', () => {
-    if (pubLive()) { if (!setName(el.nameIn.value)) el.nameIn.focus(); return; }
-    agreed = true; saveLocal(); flush(); render();
-  });
-  el.nameIn.addEventListener('keydown', e => { if (e.key === 'Enter') el.join.click(); });
-  $('btnName').addEventListener('click', () => { if (!setName(el.nameIn2.value)) el.nameIn2.focus(); });
-  el.nameIn2.addEventListener('keydown', e => { if (e.key === 'Enter') $('btnName').click(); });
-  $('btnRankClose').addEventListener('click', hide);
-  el.box.addEventListener('click', e => { if (e.target === el.box) hide(); });
-  $('btnRank').addEventListener('click', () => show());
-  $('btnRank2').addEventListener('click', () => show());
-  connect(); pubInit();
-  return { record, show, hide, isOpen: () => open, state: () => S, pub: () => P };
-})();
-
 // ---------- 7. 게임 진행 ----------
 const START_R = 0.5, ROUND = 90, LEVEL_BONUS = 6, SM_FACE = 0.3;      // 기본 90초, 레벨이 오를 때마다 6초씩 더
 const SANTA_NEED = 22.5;                                              // 이만큼 커지면(레벨 10) 날아가는 산타도 붙일 수 있다
@@ -2057,7 +2005,7 @@ const G = {
   paused: false, t: 0, modeT: 0, timeLeft: ROUND,
   r: START_R, rv: START_R, mass: START_R ** 3, x: START.x, z: START.z, vx: 0, vz: 0,
   tier: 0, count: 0, counts: {}, gotGiant: false, combo: 0, comboT: 0,
-  shake: 0, pulse: 0, lastTick: 0, endStep: 0, hinted: false, camR: START_R, camD: 12, camSnap: true, lookX: 0, lookZ: 0, gy: 0, seaMsg: 0,
+  shake: 0, pulse: 0, lastTick: 0, endStep: 0, hinted: false, camR: START_R, camD: 12, camSnap: true, lookX: 0, lookZ: 0, gy: 0, seaMsg: 0, sndT: -1,
   stuck: [], anims: []
 };
 const camPos = new T.Vector3(), camLook = new T.Vector3(), _cp = new T.Vector3(), _cl = new T.Vector3(), view = { x: 0, y: 0 };
@@ -2074,7 +2022,7 @@ function newMap() {
 }
 function resetWorld() {
   for (const it of items) {
-    it.state = 0; it.anim = null; it.st = null; it.bumpT = -9;
+    it.state = 0; it.anim = null; it.st = null; it.bumpT = -9; it.hid = false;
     writeIdle(it);
     if (it.fade !== 1) setFade(it, 1);
     if (it.pool >= 0) setPool(it, true);
@@ -2160,7 +2108,7 @@ function pickup(it) {
   if (it.santa && !G.giftMsg) { G.giftMsg = true; ui.toast('산타가 두고 간 선물이에요', ICON.gift, 2.2); }
   G.count++; G.counts[tp.id] = (G.counts[tp.id] || 0) + 1;
   G.combo = G.comboT > 0 ? G.combo + 1 : 0; G.comboT = 1.3; G.pulse = 1;
-  Snd.pickup(tp.tier, G.combo);
+  if (G.t - G.sndT > 0.045) { G.sndT = G.t; Snd.pickup(tp.tier, G.combo); }
   burst(it.x, Math.min(it.hh * 0.4, r), it.z, tp.tier >= 3 ? 9 : 5, 2.2 + r * 1.4, 0.07 + r * 0.09);
   ui.setSize(G.r, true);
 }
@@ -2225,10 +2173,11 @@ function updatePlay(dt) {
   if (G.comboT > 0) G.comboT -= dt;
 }
 function updateStuck(dt) {
-  const r = G.rv, cx = G.x, cz = G.z;
+  const r = G.rv, cx = G.x, cz = G.z, tiny = G.camD / PXF;
   for (let i = 0, n = G.stuck.length; i < n; i++) {
     const it = G.stuck[i], st = it.st;
     if (st.eT !== undefined && st.e !== st.eT) { st.e = damp(st.e, st.eT, 8, dt); if (Math.abs(st.e - st.eT) < 0.004) st.e = st.eT; }
+    if ((it.hid = st.t >= 0.26 && it.br * st.k * st.e < tiny)) continue;      // 점보다 작아진 것은 건너뛴다
     const d = r - st.sink * st.e;
     let sc = it.s * st.k * st.e;
     if (st.t < 0.26) {
@@ -2290,57 +2239,52 @@ function santaStart(low) {
   else if (low && s.shown < 2) { s.shown++; ui.toast('방울 소리가 들려요. 산타가 지나가요!', ICON.santa, 3); }
 }
 function catchSanta(px, pz) {
-  const s = santa, root = s.root, r = G.r, sc = root.scale.x, k = Math.min(1, 0.75 * r / (5.15 * sc));
-  s.on = false; s.caught = true; s.orb = 0; s.oa = 0;
-  const up = new T.Vector3(px - G.x, clamp(root.position.y + sc * 1.2 - r, -r * 0.2, r * 0.9), pz - G.z);      // 붙을 자리. 바닥이나 꼭대기는 피한다
-  if (up.lengthSq() < 1e-6) up.set(0, 0, 1);
-  up.normalize();
-  // 썰매 바닥이 눈덩이 겉에 닿고, 날아가던 방향 그대로 겉을 따라 눕는다
-  const fwd = new T.Vector3(s.dir, 0, 0).addScaledVector(up, -up.x * s.dir);
-  if (fwd.lengthSq() < 1e-4) fwd.set(0, 0, 1).addScaledVector(up, -up.z);
-  fwd.normalize();
-  _q1.setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3().crossVectors(up, fwd), up, fwd));
-  _qI.copy(ballQ).invert();
-  s.st = {
-    t: 0, sc0: sc, sc1: sc * k, sink: 0.25 * sc * k,
-    p0: new T.Vector3(root.position.x - G.x, root.position.y - r - G.gy, root.position.z - G.z).applyQuaternion(_qI), q0: _qI.clone().multiply(root.quaternion),
-    dir: up.clone().applyQuaternion(_qI), q1: _qI.clone().multiply(_q1)
-  };
+  const s = santa, root = s.root, r = G.r;
+  s.on = false; s.caught = true; s.orb = 0; s.oa = 0; s.head = root.rotation.y;
+  s.st = { t: 0, p0: root.position.clone(), q0: root.quaternion.clone(), sc0: root.scale.x };
   G.mass *= 1.1; setRadius();                           // 산타는 지금 크기의 1할만큼 눈덩이를 키워 준다
   G.count++; G.counts.santa = 1; G.pulse = 1; G.shake = 0.4;
   Snd.tierUp(); Snd.jingle(1);
   for (const c of [0xffd35a, 0xff6f8a, 0xffffff]) burst(px, root.position.y, pz, 10, 3 + r * 1.6, 0.08 + r * 0.07, c);
   ui.toast('산타까지 붙였어요!', ICON.santa, 3); ui.setSize(G.r, true);
 }
-function santaFx(dt, sc, bell, trail) {                 // 순록 발 구르기, 방울 소리, 금빛 가루
-  const s = santa, root = s.root;
-  for (let i = 0; i < 6; i++) { const m = s.deer[i], ph = G.t * 9 + i * 1.1; m.position.y = Math.sin(ph) * 0.14; m.rotation.x = Math.cos(ph) * 0.13; }
+// 순록 발 구르기, 방울 소리, 금빛 가루. bend는 눈덩이 위에 올라탔을 때 둥근 겉을 따라 내려앉는 정도(눈덩이 반지름을 썰매 크기로 나눈 값)
+function santaFx(dt, sc, bell, trail, bend) {
+  const s = santa, root = s.root, kids = root.children;
+  const drop = z => bend ? bend - Math.sqrt(Math.max(0, bend * bend - z * z)) : 0;
+  kids[0].position.y = kids[1].position.y = -drop(kids[0].position.z);
+  for (let i = 0; i < 6; i++) {
+    const m = s.deer[i], ph = G.t * 9 + i * 1.1, z = m.position.z;
+    m.position.y = Math.sin(ph) * 0.14 - drop(z); m.rotation.x = Math.cos(ph) * 0.13 + (bend ? Math.asin(clamp(z / bend, -1, 1)) : 0);
+  }
   if (bell > 0 && (s.bell -= dt) <= 0) { s.bell = 0.17; Snd.jingle(bell); }
   if (trail && (s.puff -= dt) <= 0) {
     s.puff = 0.045;
     _v1.set(0, 0.6 + Math.random(), -5.4).multiplyScalar(sc).applyQuaternion(root.quaternion).add(root.position);
-    spawnPuff(_v1.x, _v1.y, _v1.z, (Math.random() - 0.5) * sc, (Math.random() - 0.3) * sc, (Math.random() - 0.5) * sc, sc * (0.14 + Math.random() * 0.16), 0.7 + Math.random() * 0.5, Math.random() < 0.6 ? 0xffd35a : 0xffffff, sc * 0.4);
+    spawnPuff(_v1.x, _v1.y, _v1.z, (Math.random() - 0.5) * sc, (Math.random() - 0.3) * sc, (Math.random() - 0.5) * sc, sc * trail * (0.14 + Math.random() * 0.16), 0.7 + Math.random() * 0.5, Math.random() < 0.6 ? 0xffd35a : 0xffffff, sc * 0.4);
   }
 }
-// 붙은 산타는 눈덩이와 함께 구른다. 판이 끝나 눈사람 머리가 올라가면 떨어져 나와 머리 둘레를 빙글빙글 돈다
+// 붙은 산타는 눈덩이 꼭대기에 올라타서 굴러가는 쪽을 보고 달린다. 판이 끝나 눈사람 머리가 올라가면 날아올라 머리 둘레를 빙글빙글 돈다
 function santaRide(dt) {
-  const s = santa, st = s.st, root = s.root, r = G.rv;
-  if (st.t < 0.35) st.t += dt;
-  const u = Math.min(1, st.t / 0.35), e = easeOutCubic(u);
-  _pA.copy(st.p0).lerp(_v1.copy(st.dir).multiplyScalar(r - st.sink), e).applyQuaternion(ballQ);
-  _pA.x += G.x; _pA.y += r + G.gy; _pA.z += G.z;
-  _qA.copy(st.q0).slerp(st.q1, e).premultiply(ballQ);
-  let sc = lerp(st.sc0, st.sc1, e) * (1 + 0.3 * Math.sin(u * PI));
+  const s = santa, st = s.st, root = s.root, r = G.rv, speed = Math.hypot(G.vx, G.vz);
+  if (st.t < 0.5) st.t += dt;
+  const u = Math.min(1, st.t / 0.5), e = easeOutCubic(u), top = G.r * 0.085;
+  if (speed > maxSpeed(G.r) * 0.05) { const d = Math.atan2(G.vx, G.vz) - s.head; s.head += Math.atan2(Math.sin(d), Math.cos(d)) * (1 - Math.exp(-5 * dt)); }
+  _v1.set(G.x, G.gy + r * 2 - top * 0.12, G.z);
+  _q2.setFromEuler(_eu.set(Math.sin(G.t * 3.1) * 0.04, s.head, Math.sin(G.t * 2.3) * 0.04, 'YXZ'));
+  _pA.copy(st.p0).lerp(_v1, e); _pA.y += Math.sin(u * PI) * r * 0.45;                // 폴짝 뛰어서 올라탄다
+  _qA.copy(st.q0).slerp(_q2, e);
+  let sc = lerp(st.sc0, top, e) * (1 + 0.25 * Math.sin(u * PI)), bend = r / top / Math.max(e, 0.02);
   const fly = (G.mode === 'ending' && G.modeT >= 1) || G.mode === 'result';
   if (fly) {
     s.orb = Math.min(1, s.orb + dt / 1.4); s.oa += dt * 0.85;
     const o = smooth(0, 1, s.orb), a = s.oa + SM_FACE, R = G.r * 1.25;
     _v1.set(G.x + Math.sin(a) * R, G.gy + G.r * (3.05 + Math.sin(a * 2) * 0.1), G.z + Math.cos(a) * R);
     _q2.setFromEuler(_eu.set(-0.05, a + H, -0.22, 'YXZ'));                      // 도는 쪽을 보고 안쪽으로 살짝 기운다
-    _pA.lerp(_v1, o); _qA.slerp(_q2, o); sc = lerp(sc, G.r * 0.116, o);
+    _pA.lerp(_v1, o); _qA.slerp(_q2, o); sc = lerp(sc, G.r * 0.116, o); bend = o >= 1 ? 0 : bend / Math.max(1 - o, 0.02);
   }
   root.position.copy(_pA); root.quaternion.copy(_qA); root.scale.setScalar(sc);
-  santaFx(dt, sc, fly && s.oa < 3 ? 0.5 : 0, fly);
+  santaFx(dt, sc, fly && s.oa < 3 ? 0.5 : 0, fly ? 2.2 : 0, bend);
 }
 function dropGift(x, z, y) {
   const r = G.r, s = Math.max(1, 2.1 * r), fr = TYPES.gift.fr * s;
@@ -2388,7 +2332,7 @@ function updateSanta(dt) {
   }
   root.scale.setScalar(sc);
   root.rotation.x = Math.sin(G.t * 1.7) * 0.06 - 0.04;
-  santaFx(dt, sc, Math.max(0.03, Math.sin(u * PI)) * (s.low ? 1 : 0.7), true);
+  santaFx(dt, sc, Math.max(0.03, Math.sin(u * PI)) * (s.low ? 1 : 0.7), 1, 0);
 }
 
 // ----- 펭귄 -----
@@ -2617,7 +2561,7 @@ function updateGuide(dt) {
   const bx = (_v1.x * 0.5 + 0.5) * w, by = (-_v1.y * 0.5 + 0.5) * h;
   let dx = guideIt.x - G.x, dy = guideIt.z - G.z;            // 카메라가 북쪽을 보므로 동쪽은 오른쪽, 남쪽은 아래
   const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
-  const mx = 42, top = Math.min(h * 0.4, 170), bot = h - 42;
+  const mx = 42, top = Math.min(h * 0.4, 204), bot = h - 42;
   let t = Infinity;
   if (dx > 1e-4) t = Math.min(t, (w - mx - bx) / dx); else if (dx < -1e-4) t = Math.min(t, (mx - bx) / dx);
   if (dy > 1e-4) t = Math.min(t, (bot - by) / dy); else if (dy < -1e-4) t = Math.min(t, (top - by) / dy);
@@ -2639,7 +2583,8 @@ function step(dt) {
     ballShade.position.set(G.x, G.gy + 0.07, G.z); ballShade.scale.setScalar(G.rv * 3.1);
     updateStuck(dt); updateAnims(dt); updatePenguin(dt); updateSanta(dt); updatePuffs(dt);
   }
-  updateCamera(dt); updateFade(dt); updateGuide(dt); ui.update(dt); flushInst();
+  updateCamera(dt); updateFade(dt); updateGuide(dt); ui.update(dt);
+  drawItems(G.mode === 'title' ? 2.2 : 1.2);          // 시작 화면은 멀리까지 보여서 아주 작은 것은 더 일찍 덜어 낸다
 }
 function render() { renderer.render(scene, camera); }
 
@@ -2688,7 +2633,7 @@ if (hot && hot.ready) {
   setTimeout(() => boot({}), 1500);          // 응답이 없어도 게임은 시작한다
 } else boot((hot && hot.data) || {});
 
-window.__dd = { G, items, santa, santaStart, SANTA_NEED, TIERS, TYPES, SEA_TIER, R: { R_PLAY, R_SEA, R_WORLD }, Rank, step, render, newMap, seed: () => mapSeed, start: startGame, stop() { running = false; }, steer(x, z) { input.jx = x; input.jz = z; }, quality: () => quality, info: () => renderer.info.render };
+window.__dd = { G, items, santa, santaStart, SANTA_NEED, shown: () => shownItems, TIERS, TYPES, SEA_TIER, R: { R_PLAY, R_SEA, R_WORLD }, Rank, step, render, newMap, seed: () => mapSeed, start: startGame, stop() { running = false; }, steer(x, z) { input.jx = x; input.jz = z; }, quality: () => quality, info: () => renderer.info.render };
 })();
 </script>
 </body>
