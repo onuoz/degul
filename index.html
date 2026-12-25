@@ -66,11 +66,16 @@ input{font:inherit;color:var(--ink);background:#fff;border:3px solid var(--ink);
 .best{color:var(--gold)} .best b{font-weight:400;font-family:var(--display);margin-left:.3em}
 #fatal{padding:12px 16px;max-width:26em;line-height:1.45}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+#tboard{position:absolute;right:max(20px,env(safe-area-inset-right));top:max(20px,env(safe-area-inset-top));width:min(300px,34vw);padding:11px 12px 12px;display:grid;gap:7px;cursor:pointer}
+#tboard h2{display:flex;align-items:baseline;gap:8px;font-family:var(--display);font-weight:400;font-size:20px;line-height:1;padding:0 3px}
+#tboard h2 small{font-family:var(--body);font-size:13px;opacity:.7} #tboard h2 i{margin-left:auto;font-family:var(--body);font-style:normal;font-size:13px;color:var(--berry)}
 @media (max-aspect-ratio:4/5){
   #title{align-items:center;text-align:center;justify-content:flex-start;padding-left:max(20px,env(safe-area-inset-left));padding-top:max(7vh,env(safe-area-inset-top))}
   .logo{transform-origin:center} .logo .l2{margin-left:0;justify-self:end} .how{justify-content:center}
-  #title .cta{margin-top:auto;justify-content:center}
+  #title .cta{justify-content:center}
+  #tboard{position:static;width:min(100%,340px);margin-top:auto;gap:5px;text-align:left} #tboard li:nth-child(n+4){display:none}
 }
+@media (max-height:520px) and (min-aspect-ratio:4/5){ #tboard li:nth-child(n+4){display:none} #tboard{width:min(250px,30vw)} }
 </style>
 <section id="title" class="screen" aria-label="시작 화면">
   <h1 class="logo"><span class="l1" data-t="데굴데굴">데굴데굴</span><span class="l2" data-t="눈사람">눈사람</span></h1>
@@ -81,7 +86,12 @@ input{font:inherit;color:var(--ink);background:#fff;border:3px solid var(--ink);
     <li>시간이 끝나면 눈사람 완성</li>
   </ol>
   <p id="fatal" class="stk" hidden>3D 화면을 열지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.</p>
-  <div class="cta"><button id="btnStart" class="go">굴리러 가기</button><button id="btnRank" class="ghost">랭킹</button></div>
+  <div id="tboard" class="stk" hidden>
+    <h2>전체 랭킹 <small id="tbCount"></small><i aria-hidden="true">모두 보기</i></h2>
+    <ol class="rows mini" id="tbList"></ol>
+    <p class="bnote" id="tbNote"></p>
+  </div>
+  <div class="cta"><button id="btnStart" class="go">굴리러 가기</button><a id="goAll" class="ghost" href="https://onuoz.github.io/degul/#rank" target="_blank" rel="noopener" hidden>전체 랭킹</a><button id="btnRank" class="ghost">전체 랭킹</button></div>
   <p class="keys">방향키, WASD, 화면 드래그로 굴려요</p>
   <p id="bestLine" class="best" hidden>내 최고 기록 <b id="bestVal"></b></p>
 </section>
@@ -207,26 +217,30 @@ a.ghost{display:inline-block;text-decoration:none}
     <p class="rk" id="resRank"></p>
     <p class="hgt"><small>눈사람 키</small><b id="resH"></b><span id="resNew" class="new" hidden>신기록!</span></p>
     <p class="note" id="resNote"></p>
-    <p class="rline" id="resRankLine" hidden><span id="resRankTxt"></span><input id="nameIn" maxlength="12" autocomplete="off" placeholder="닉네임" aria-label="랭킹에 올릴 닉네임" hidden><button id="btnJoin" class="ghost" hidden>랭킹에 올리기</button><a id="resLink" class="ghost" href="https://onuoz.github.io/degul/" target="_blank" rel="noopener" hidden>전체 랭킹은 여기서</a></p>
+    <p class="rline" id="resRankLine" hidden><span id="resRankTxt"></span><input id="nameIn" maxlength="12" autocomplete="off" placeholder="닉네임" aria-label="랭킹에 올릴 닉네임" hidden><button id="btnJoin" class="ghost" hidden>닉네임 바꾸기</button><a id="resLink" class="ghost" href="https://onuoz.github.io/degul/#rank" target="_blank" rel="noopener" hidden>전체 랭킹에 올리기</a></p>
+    <ol class="rows mini" id="resBoard" hidden aria-label="전체 랭킹에서 내 앞뒤"></ol>
     <dl class="stats">
       <div><dt>붙인 물건</dt><dd id="resCount"></dd></div>
       <div><dt>레벨</dt><dd id="resLv"></dd></div>
       <div><dt>최고 기록</dt><dd id="resBest"></dd></div>
     </dl>
     <ul class="dex" id="resDex" aria-label="붙인 물건 모음"></ul>
-    <div class="acts"><button id="btnAgain" class="go">다시 굴리기</button><button id="btnRank2" class="ghost">랭킹</button></div>
+    <div class="acts"><button id="btnAgain" class="go">다시 굴리기</button><button id="btnRank2" class="ghost">전체 랭킹</button></div>
   </div>
 </section>
 
 <style>
 #rank{align-items:center;justify-content:center;background:rgba(18,23,63,.6);pointer-events:auto}
-.board{width:min(100%,450px);max-height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;gap:10px;padding:16px 18px 16px;animation:cardin .4s cubic-bezier(.2,1.3,.4,1) both}
+.board{width:min(100%,450px);max-height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto auto;gap:10px;padding:16px 18px 16px;animation:cardin .4s cubic-bezier(.2,1.3,.4,1) both}
 .board header{display:flex;align-items:center;justify-content:space-between}
 .board h2{font-family:var(--display);font-weight:400;font-size:clamp(24px,4.6vmin,32px);line-height:1}
+.board header small{margin:0 auto 0 10px;font-size:15px;opacity:.7}
 .board .x{width:38px;height:38px;border-radius:50%;border:3px solid var(--ink);background:#fff;color:var(--ink);font-size:20px;line-height:1;display:grid;place-items:center}
 .rows{list-style:none;padding:0;overflow-y:auto;touch-action:pan-y;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:5px;min-height:96px}
-.rows li{display:flex;align-items:center;gap:9px;padding:6px 12px 6px 7px;border-radius:12px;background:#f3e9d8;font-size:16px}
-.rows li.me{background:#c9f3e4;box-shadow:inset 0 0 0 2px var(--ink)}
+.rows>*{display:flex;align-items:center;gap:9px;padding:6px 12px 6px 7px;border-radius:12px;background:#f3e9d8;font-size:16px}
+.rows .me{background:#c9f3e4;box-shadow:inset 0 0 0 2px var(--ink)}
+.rows.pin{min-height:0;overflow:visible}
+.rows.mini{min-height:0;gap:4px;cursor:pointer} .rows.mini>*{padding:3px 9px 3px 4px;gap:7px;font-size:14px;border-radius:10px} .rows.mini .pos{width:23px;height:23px;font-size:12px} .rows.mini .ht{font-size:15px;min-width:3.6em} .rows.mini .lv{font-size:11px;padding:2px 6px}
 .rows .pos{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-variant-numeric:tabular-nums;background:#fff;border:2px solid var(--ink)}
 .rows .p1{background:var(--gold)} .rows .p2{background:#dfe6f2} .rows .p3{background:#f0b98a}
 .rows .av{flex:none;width:28px;height:28px;border-radius:50%;object-fit:cover;background:#fff}
@@ -235,16 +249,17 @@ a.ghost{display:inline-block;text-decoration:none}
 .rows .lv{flex:none;font-size:12px;line-height:1;padding:3px 7px;border-radius:99px;background:var(--ink);color:#fff}
 .rows .ht{flex:none;min-width:4.2em;text-align:right;font-weight:400;font-family:var(--display);font-size:18px;font-variant-numeric:tabular-nums}
 .bnote{font-size:13px;line-height:1.4;color:rgba(28,33,86,.75);text-wrap:pretty}
-.blink{justify-self:start;font-size:15px;text-decoration:none}
+.blink{justify-self:center;font-size:19px;text-decoration:none;text-align:center;margin-bottom:6px}
 .nrow{display:flex;align-items:center;gap:8px;font-size:14px}
 .nrow input{flex:1;font-size:15px} .nrow button{font-size:14px;padding:.35em .9em}
 </style>
 <section id="rank" class="screen" hidden aria-label="랭킹">
   <div class="board stk" role="dialog" aria-modal="true" aria-labelledby="rankTitle">
-    <header><h2 id="rankTitle">전체 랭킹</h2><button id="btnRankClose" class="x" aria-label="랭킹 닫기">×</button></header>
+    <header><h2 id="rankTitle">전체 랭킹</h2><small id="rankCount"></small><button id="btnRankClose" class="x" aria-label="랭킹 닫기">×</button></header>
     <ol class="rows" id="rankList"></ol>
+    <div class="rows pin" id="rankMine" hidden></div>
     <p class="bnote" id="rankNote"></p>
-    <a id="rankLink" class="ghost blink" href="https://onuoz.github.io/degul/" target="_blank" rel="noopener" hidden>전체 랭킹에서 겨루기 · onuoz.github.io/degul</a>
+    <a id="rankLink" class="go blink" href="https://onuoz.github.io/degul/#rank" target="_blank" rel="noopener" hidden>전체 랭킹 보기</a>
     <p class="nrow" id="rankNameRow" hidden><label for="nameIn2">닉네임</label><input id="nameIn2" maxlength="12" autocomplete="off"><button id="btnName" class="ghost">저장</button></p>
   </div>
 </section>
@@ -907,24 +922,26 @@ const TYPES = {};
   TYPES[id] = Object.assign({ id, name, tier, gain, fr, h, idx: i, need: TIERS[tier].need, variants: 1, scale: 1, tilt: 0, sink: .16, vr: fr, face: 0, pool: 0, poolZ: 0, sea: 0, nofog: 0, cap: 20 }, o);
 });
 const TYPE_LIST = Object.values(TYPES);
-
 // ---------- 랭킹 ----------
-// 전체 랭킹은 GitHub Pages(onuoz.github.io)에 올린 판에서만 켜진다. Supabase 표 degul_scores 하나에 기기마다 최고 기록 한 줄을 두고,
+// 전체 랭킹은 GitHub Pages(onuoz.github.io)에 올린 판에서 켜진다. Supabase 표 degul_scores 하나에 기기마다 최고 기록 한 줄을 두고,
 // 누구나 읽을 수 있으며 쓰기는 degul_submit 함수로만 한다. 기기마다 만든 비밀값으로 자기 줄만 고칠 수 있다.
-// Claude 안에서 여는 판은 바깥 서버와 통신할 수 없어서, 이 기기에 저장된 내 기록만 보여 주고 전체 랭킹으로 가는 길을 달아 둔다.
+// 닉네임은 처음에 하나 지어 주고(졸린 펭귄 27처럼) 언제든 바꿀 수 있어서, 판이 끝나면 기록이 저절로 올라간다.
+// Claude 안에서 여는 판은 바깥 서버와 통신할 수 없다. 그래서 내 최고 기록을 주소에 실어 전체 랭킹으로 데려가는 버튼을 단다.
 // (3D 화면보다 먼저 준비해서, 3D가 열리지 않는 기기에서도 랭킹은 볼 수 있다.)
 const Rank = (() => {
+  const SITE = 'https://onuoz.github.io/degul/', TOP = 100, MAX_H = 600;
   const el = {
-    box: $('rank'), title: $('rankTitle'), list: $('rankList'), note: $('rankNote'), link: $('rankLink'), nameRow: $('rankNameRow'), nameIn2: $('nameIn2'),
-    line: $('resRankLine'), lineTxt: $('resRankTxt'), join: $('btnJoin'), nameIn: $('nameIn'), resLink: $('resLink')
+    box: $('rank'), title: $('rankTitle'), count: $('rankCount'), list: $('rankList'), mine: $('rankMine'), note: $('rankNote'), link: $('rankLink'), nameRow: $('rankNameRow'), nameIn2: $('nameIn2'),
+    line: $('resRankLine'), lineTxt: $('resRankTxt'), join: $('btnJoin'), nameIn: $('nameIn'), resLink: $('resLink'), resBoard: $('resBoard'),
+    tb: $('tboard'), tbCount: $('tbCount'), tbList: $('tbList'), tbNote: $('tbNote'), go: $('goAll')
   };
-  const MAX_H = 600;
-  let runs = [], open = false, backTo = null, last = null;
+  let runs = [], open = false, backTo = null, last = null, editing = false, poll = 0;
+  const tidy = list => { const seen = new Set(); return list.sort((a, b) => b.h - a.h).filter(r => !seen.has(r.h + ':' + r.lv) && seen.add(r.h + ':' + r.lv)).slice(0, 10); };
   try {
     const raw = JSON.parse(localStorage.getItem('dd_runs') || '[]');
-    if (Array.isArray(raw)) runs = raw.filter(r => r && isFinite(r.h) && r.h > 0).slice(0, 10);
+    if (Array.isArray(raw)) runs = tidy(raw.filter(r => r && isFinite(r.h) && r.h > 0));
   } catch (e) { /* 저장소 없이 진행 */ }
-  const saveLocal = () => { try { localStorage.setItem('dd_runs', JSON.stringify(runs)); } catch (e) { /* 무시 */ } };
+  const keep = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* 무시 */ } };
   const clean = (id, d) => {      // 다른 사람이 올린 값은 믿지 않고 숫자만 추려 쓴다
     if (!d) return null;
     const h = Number(d.h);
@@ -934,78 +951,87 @@ const Rank = (() => {
 
   // ----- 전체 랭킹 (Supabase) -----
   const PUB = { url: 'https://ghfmhgneqpxdbaicjkma.supabase.co', key: 'sb_publishable_AGWOLfTaf2-AMVYK3QTZNQ_oNDfnC6g', host: /(^|\.)onuoz\.github\.io$/ };
-  const P = { on: false, state: 'none', rows: [], id: '', name: '', secret: '', busy: false, failed: false, at: 0 };
+  const P = { on: false, state: 'none', rows: [], total: 0, pos: 0, id: '', name: '', auto: false, secret: '', busy: false, again: false, failed: false, at: 0, carry: null };
   const cleanName = v => String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 12);
+  const NA = ['포근한', '졸린', '배고픈', '신난', '용감한', '반짝이는', '수줍은', '느긋한', '통통한', '씩씩한', '엉뚱한', '재빠른', '말랑한', '따뜻한', '새침한', '명랑한', '달콤한', '폭신한', '심심한', '궁금한'];
+  const NB = ['펭귄', '눈사람', '순록', '북극곰', '요정', '다람쥐', '고양이', '강아지', '토끼', '여우', '부엉이', '물개', '쿠키', '눈송이', '고래', '산타'];
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  // 주소에 실어 보내는 기록이 옮기다 깨지지 않았는지 보는 확인값
+  const sign = s => { let a = 2166136261; for (const ch of s + '데굴') a = Math.imul(a ^ ch.codePointAt(0), 16777619); return (a >>> 0).toString(36); };
+  const pack = r => [r.h, r.lv, r.giant ? 1 : 0].join();
+  const goHref = run => SITE + '#rank' + (run ? '&run=' + pack(run) + ',' + sign(pack(run)) : '');
+  function readHash() {
+    if (!/^#rank/.test(location.hash)) return false;
+    const m = /run=(([\d.]+),(\d+),([01])),([0-9a-z]+)/.exec(location.hash);
+    if (m && sign(m[1]) === m[5]) P.carry = clean('', { h: m[2], lv: m[3], giant: m[4] === '1', at: Date.now() });
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* 주소만 못 다듬는다 */ }
+    return true;
+  }
   function pubInit() {
     if (!PUB.host.test(location.hostname)) return;
-    try {
-      P.id = localStorage.getItem('dd_pub_id') || ''; P.name = cleanName(localStorage.getItem('dd_name'));
-      P.secret = localStorage.getItem('dd_pub_key') || '';
-      if (!/^[0-9a-f]{32,64}$/.test(P.secret)) {
-        const a = new Uint8Array(24); crypto.getRandomValues(a);
-        P.secret = Array.from(a, b => b.toString(16).padStart(2, '0')).join('');
-        localStorage.setItem('dd_pub_key', P.secret);
-      }
-    } catch (e) { return; }                         // 저장소를 못 쓰면 기기를 구별할 수 없으니 전체 랭킹은 쓰지 않는다
+    let sec = '';
+    try { P.id = localStorage.getItem('dd_pub_id') || ''; P.name = cleanName(localStorage.getItem('dd_name')); P.auto = localStorage.getItem('dd_name_auto') === '1'; sec = localStorage.getItem('dd_pub_key') || ''; } catch (e) { /* 이번에만 쓰는 값으로 한다 */ }
+    if (!/^[0-9a-f]{32,64}$/.test(sec)) {
+      const a = new Uint8Array(24); crypto.getRandomValues(a);
+      sec = Array.from(a, b => b.toString(16).padStart(2, '0')).join('');
+      keep('dd_pub_key', sec);
+    }
+    P.secret = sec;
+    if (!P.name) { P.name = pick(NA) + ' ' + pick(NB) + ' ' + (1 + Math.floor(Math.random() * 99)); P.auto = true; keep('dd_name', P.name); keep('dd_name_auto', '1'); }
     P.on = true; P.state = 'wait';
-    pubLoad();
+    const direct = readHash();
+    if (P.carry) { runs = tidy(runs.concat(P.carry)); keep('dd_runs', JSON.stringify(runs)); }
+    render();
+    pubLoad().then(() => { if (P.carry) pubSend(runs[0]); });
+    if (direct) show();
   }
-  const pubCall = (path, body) => fetch(PUB.url + '/rest/v1/' + path, {
+  const pubFetch = (path, { body, count } = {}) => fetch(PUB.url + '/rest/v1/' + path, {
     method: body ? 'POST' : 'GET', body: body ? JSON.stringify(body) : undefined,
-    headers: Object.assign({ apikey: PUB.key }, body ? { 'Content-Type': 'application/json' } : {})      // 공개 키는 apikey 머리말로만 보낸다
-  }).then(r => r.ok ? r.json() : Promise.reject(r.status));
+    headers: Object.assign({ apikey: PUB.key }, body ? { 'Content-Type': 'application/json' } : {}, count ? { Prefer: 'count=exact' } : {})      // 공개 키는 apikey 머리말로만 보낸다
+  }).then(r => r.ok ? r : Promise.reject(r.status));
+  const totalOf = r => { const m = /\/(\d+)$/.exec(r.headers.get('content-range') || ''); return m ? +m[1] : 0; };
   function pubLoad() {
     P.at = Date.now();
-    return pubCall('degul_scores?select=id,name,h,lv,giant,at&order=h.desc&limit=50').then(list => {
+    return pubFetch('degul_scores?select=id,name,h,lv,giant,at&order=h.desc&limit=' + TOP, { count: true }).then(r => r.json().then(list => {
       const rows = [];
-      for (const d of Array.isArray(list) ? list : []) { const r = clean(d.id, Object.assign({}, d, { at: Date.parse(d.at) })); if (r) { r.name = cleanName(d.name); rows.push(r); } }
-      P.rows = rows.sort((a, b) => b.h - a.h); P.state = 'live'; render();
-    }).catch(() => { if (P.state !== 'live') P.state = 'off'; render(); });       // 표에 닿지 못하면 조용히 내 기록만 쓴다
+      for (const d of Array.isArray(list) ? list : []) { const q = clean(d.id, Object.assign({}, d, { at: Date.parse(d.at) })); if (q) { q.name = cleanName(d.name); rows.push(q); } }
+      P.rows = rows.sort((a, b) => b.h - a.h); P.total = Math.max(totalOf(r), rows.length); P.state = 'live';
+      P.pos = P.rows.findIndex(q => q.id === P.id) + 1;
+      render();
+      if (!P.pos && P.id && runs[0]) return pubFetch('degul_scores?select=id&limit=1&h=gt.' + runs[0].h, { count: true }).then(q => { P.pos = totalOf(q) + 1; render(); });      // 목록 밖이면 순위만 따로 센다
+    })).catch(() => { if (P.state !== 'live') P.state = 'off'; render(); });       // 표에 닿지 못하면 조용히 내 기록만 쓴다
   }
   function pubSend(run) {
-    if (!P.on || P.state !== 'live' || !P.name || P.busy || !run) return;
+    if (!P.on || P.state !== 'live' || !run) return;
+    if (P.busy) { P.again = true; return; }
     const mine = P.rows.find(r => r.id === P.id);
     if (mine && mine.h >= run.h && mine.name === P.name) return;                   // 이미 더 좋은 기록이 같은 이름으로 올라가 있다
     P.busy = true; P.failed = false; render();
-    pubCall('rpc/degul_submit', { p_secret: P.secret, p_name: P.name, p_h: run.h, p_lv: run.lv, p_giant: !!run.giant }).then(res => {
+    pubFetch('rpc/degul_submit', { body: { p_secret: P.secret, p_name: P.name, p_h: run.h, p_lv: run.lv, p_giant: !!run.giant } }).then(r => r.json()).then(res => {
       const row = Array.isArray(res) ? res[0] : res;
-      if (row && row.id) { P.id = String(row.id); try { localStorage.setItem('dd_pub_id', P.id); } catch (e) { /* 무시 */ } }
+      if (row && row.id) { P.id = String(row.id); keep('dd_pub_id', P.id); }
       P.busy = false; return pubLoad();
-    }).catch(() => { P.busy = false; P.failed = true; render(); });
+    }).catch(() => { P.busy = false; P.failed = true; render(); }).then(() => { if (P.again) { P.again = false; pubSend(runs[0]); } });
   }
   function setName(v) {
     v = cleanName(v);
     if (!v) return false;
-    P.name = v; try { localStorage.setItem('dd_name', v); } catch (e) { /* 무시 */ }
+    P.name = v; P.auto = false; editing = false; keep('dd_name', v); keep('dd_name_auto', '0');
     pubSend(runs[0]); render();
     return true;
   }
 
   // 한 판이 끝날 때마다 불린다
   function record(run) {
-    runs.push(run); runs.sort((a, b) => b.h - a.h); runs = runs.slice(0, 10); saveLocal();
-    last = run;
-    pubSend(runs[0]); render();
-  }
-  function renderLine() {
-    const run = last;
-    if (!run) { el.line.hidden = true; return; }
-    const lp = runs.indexOf(run) + 1;
-    let txt = lp ? '내 기록 ' + lp + '위' : '내 기록 10위 밖', ask = false;
-    if (P.on && P.state === 'live') {
-      const pos = P.rows.findIndex(r => r.id === P.id) + 1;
-      if (!P.name) { txt = '닉네임을 정하면 전체 랭킹에 올라가요'; ask = true; }
-      else if (P.busy) txt = '전체 랭킹에 올리는 중이에요';
-      else if (P.failed) txt = '전체 랭킹에 올리지 못했어요. 다음 판이 끝나면 다시 올려볼게요';
-      else if (pos) txt = (P.rows[pos - 1].h > run.h + 1e-6 ? '내 최고 기록은 전체 랭킹 ' : '전체 랭킹 ') + pos + '위';
-      else if (P.id) txt = '전체 랭킹 50위 밖이에요';
-    }
-    el.line.hidden = false; el.lineTxt.textContent = txt; el.join.hidden = el.nameIn.hidden = !ask; el.resLink.hidden = P.on;
+    runs = tidy(runs.concat(run)); keep('dd_runs', JSON.stringify(runs));
+    last = run; editing = false;
+    if (P.on && P.state !== 'live') pubLoad().then(() => pubSend(runs[0])); else pubSend(runs[0]);
+    render();
   }
   const two = n => String(n).padStart(2, '0');
   const fmtDate = at => { const d = new Date(at); return isNaN(d) ? '' : (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + two(d.getHours()) + ':' + two(d.getMinutes()); };
-  function row(pos, label, r, me) {
-    const li = document.createElement('li'), add = (tag, cls, text) => { const n = document.createElement(tag); n.className = cls; if (text !== undefined) n.textContent = text; li.appendChild(n); return n; };
+  function row(pos, label, r, me, tag = 'li') {
+    const li = document.createElement(tag), add = (t, cls, text) => { const n = document.createElement(t); n.className = cls; if (text !== undefined) n.textContent = text; li.appendChild(n); return n; };
     if (me) li.className = 'me';
     add('span', 'pos p' + Math.min(pos, 4), pos);
     add('span', 'nm', label);
@@ -1014,48 +1040,88 @@ const Rank = (() => {
     add('b', 'ht', fmtM(r.h));
     return li;
   }
+  const pubRow = (r, i) => row(i + 1, r.name || '이름 없는 눈사람', r, r.id === P.id);
+  const fill = (box, list) => { const f = document.createDocumentFragment(); list.forEach(n => f.appendChild(n)); box.textContent = ''; box.appendChild(f); };
+  const live = () => P.on && P.state === 'live';
+
+  // 시작 화면에 늘 떠 있는 맨 위 다섯 줄
+  function renderTitle() {
+    el.tb.hidden = !P.on;
+    el.go.hidden = P.on; el.go.href = goHref(runs[0]);
+    $('btnRank').textContent = P.on ? '전체 랭킹' : '내 기록'; $('btnRank2').textContent = P.on ? '전체 랭킹' : '내 기록';
+    if (!P.on) return;
+    el.tbCount.textContent = P.total ? P.total + '명' : '';
+    fill(el.tbList, live() ? P.rows.slice(0, 5).map(pubRow) : []);
+    const note = P.state === 'wait' ? '랭킹을 불러오는 중이에요' : P.state === 'off' ? '지금은 랭킹에 연결하지 못했어요' : P.rows.length ? '' : '아직 아무도 없어요. 한 판만 굴리면 1위예요';
+    el.tbNote.textContent = note; el.tbNote.hidden = !note; el.tbList.hidden = !!note;
+  }
+  // 결과 카드. 전체 랭킹 순위와 내 앞뒤 사람을 바로 보여 준다
+  function renderLine() {
+    const run = last;
+    if (!run) { el.line.hidden = true; el.resBoard.hidden = true; return; }
+    const lp = runs.findIndex(r => r.h === run.h && r.lv === run.lv) + 1;
+    let txt = lp ? '내 기록 ' + lp + '위' : '내 기록 10위 밖', board = [];
+    if (live()) {
+      const i = P.rows.findIndex(r => r.id === P.id);
+      if (P.busy) txt = '전체 랭킹에 올리는 중이에요';
+      else if (P.failed) txt = '전체 랭킹에 올리지 못했어요. 다음 판이 끝나면 다시 올려볼게요';
+      else if (P.pos) txt = (i >= 0 && P.rows[i].h > run.h + 1e-6 ? '내 최고 기록은 전체 랭킹 ' : '전체 랭킹 ') + P.pos + '위' + (P.total > 1 ? ' (' + P.total + '명 중)' : '');
+      if (i >= 0) { const s = clamp(i - 1, 0, Math.max(0, P.rows.length - 3)); board = P.rows.slice(s, s + 3).map((r, k) => pubRow(r, s + k)); }
+    }
+    el.line.hidden = false; el.lineTxt.textContent = txt;
+    el.join.hidden = !live() || P.busy || (!P.auto && !editing); el.join.textContent = editing ? '저장' : '닉네임 바꾸기'; el.nameIn.hidden = !editing;
+    el.resLink.hidden = P.on; el.resLink.href = goHref(runs[0]);
+    fill(el.resBoard, board); el.resBoard.hidden = !board.length;
+  }
   function render() {
-    renderLine();
+    renderTitle(); renderLine();
     if (!open) return;
-    const frag = document.createDocumentFragment(), live = P.on && P.state === 'live';
-    let title = '전체 랭킹', note, link = false;
+    let title = '전체 랭킹', note, list = [], mine = null;
     if (P.on && P.state === 'wait') note = '랭킹을 불러오는 중이에요';
-    else if (live) {
-      P.rows.forEach((r, i) => frag.appendChild(row(i + 1, r.name || '이름 없는 눈사람', r, r.id === P.id)));
-      note = !P.rows.length ? '아직 올라온 기록이 없어요. 한 판 굴려서 첫 번째로 이름을 올려봐요' : '기기마다 가장 좋은 기록 하나가 올라가요. 닉네임과 기록은 누구나 볼 수 있어요';
+    else if (live()) {
+      list = P.rows.map(pubRow);
+      if (P.pos > P.rows.length && runs[0]) mine = row(P.pos, P.name, runs[0], true, 'p');
+      note = !P.rows.length ? '아직 올라온 기록이 없어요. 한 판만 굴리면 1위예요' : P.busy ? '내 기록을 올리는 중이에요' : P.failed ? '내 기록을 올리지 못했어요. 다음 판이 끝나면 다시 올려볼게요'
+        : P.carry ? 'Claude에서 굴린 ' + fmtM(P.carry.h) + ' 기록을 가져왔어요. 기기마다 가장 좋은 기록 하나가 올라가요' : '판이 끝나면 가장 좋은 기록이 저절로 올라가요. 닉네임과 기록은 누구나 볼 수 있어요';
     } else {
       title = '내 기록';
-      runs.forEach((r, i) => frag.appendChild(row(i + 1, fmtDate(r.at), r, r === last)));
-      if (P.on) note = '전체 랭킹에 연결하지 못했어요. 지금은 이 기기에서 굴린 내 기록만 보여요';
-      else { link = true; note = (runs.length ? '여기서는 이 기기에서 굴린 내 기록만 볼 수 있어요. ' : '아직 기록이 없어요. ') + '다른 사람들과 겨루는 전체 랭킹은 아래 주소에서 열려요'; }
+      list = runs.map((r, i) => row(i + 1, fmtDate(r.at), r, last && r.h === last.h && r.lv === last.lv));
+      note = P.on ? '전체 랭킹에 연결하지 못했어요. 지금은 이 기기에서 굴린 내 기록만 보여요'
+        : (runs.length ? '' : '아직 기록이 없어요. ') + 'Claude 안에서는 내 기록만 보여요. 다른 사람들과 겨루는 전체 랭킹은 버튼을 누르면 새 창에서 열려요';
     }
-    el.title.textContent = title;
-    el.list.textContent = ''; el.list.appendChild(frag); el.note.textContent = note;
-    el.link.hidden = !link; el.nameRow.hidden = !live;
-    if (live && document.activeElement !== el.nameIn2) el.nameIn2.value = P.name;
+    el.title.textContent = title; el.count.textContent = live() && P.total ? P.total + '명' : '';
+    fill(el.list, list); fill(el.mine, mine ? [mine] : []); el.mine.hidden = !mine;
+    el.note.textContent = note;
+    el.link.hidden = P.on; el.link.href = goHref(runs[0]); el.link.textContent = runs.length ? '내 기록 올리고 전체 랭킹 보기' : '전체 랭킹 보기';
+    el.nameRow.hidden = !live();
+    if (live() && document.activeElement !== el.nameIn2) el.nameIn2.value = P.name;
   }
   function show() {
     open = true; backTo = document.activeElement;
-    if (P.on && P.state !== 'wait' && Date.now() - P.at > 15000) pubLoad();        // 열 때마다 새로 읽는다 (15초 안에 읽은 건 그대로 쓴다)
+    if (P.on && P.state !== 'wait' && Date.now() - P.at > 8000) pubLoad();          // 열 때마다 새로 읽는다 (방금 읽은 건 그대로 쓴다)
+    clearInterval(poll); if (P.on) poll = setInterval(() => { if (!document.hidden && !P.busy) pubLoad(); }, 20000);      // 열어 둔 동안에는 20초마다 새로 고친다
     el.box.hidden = false; render();
+    const me = el.list.querySelector('.me'); if (me) me.scrollIntoView({ block: 'nearest' });
     $('btnRankClose').focus({ preventScroll: true });
   }
   function hide() {
     if (!open) return;
-    open = false; el.box.hidden = true;
+    open = false; el.box.hidden = true; clearInterval(poll);
     if (backTo && backTo.focus) backTo.focus({ preventScroll: true });
   }
-  el.join.addEventListener('click', () => { if (!setName(el.nameIn.value)) el.nameIn.focus(); });
+  el.join.addEventListener('click', () => {
+    if (!editing) { editing = true; render(); el.nameIn.value = ''; el.nameIn.placeholder = P.name; el.nameIn.focus(); return; }
+    if (!setName(el.nameIn.value)) { editing = false; render(); }
+  });
   el.nameIn.addEventListener('keydown', e => { if (e.key === 'Enter') el.join.click(); });
   $('btnName').addEventListener('click', () => { if (!setName(el.nameIn2.value)) el.nameIn2.focus(); });
   el.nameIn2.addEventListener('keydown', e => { if (e.key === 'Enter') $('btnName').click(); });
   $('btnRankClose').addEventListener('click', hide);
   el.box.addEventListener('click', e => { if (e.target === el.box) hide(); });
   el.box.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
-  $('btnRank').addEventListener('click', show);
-  $('btnRank2').addEventListener('click', show);
-  pubInit();
-  return { record, show, hide, isOpen: () => open, pub: () => P };
+  for (const b of [$('btnRank'), $('btnRank2'), el.tb, el.resBoard]) b.addEventListener('click', show);
+  pubInit(); render();
+  return { record, show, hide, render, isOpen: () => open, pub: () => P };
 })();
 
 // ---------- 3. 무대 ----------
@@ -1512,13 +1578,17 @@ function makeIcons(extra) {                 // extra: [이름, 물체, 물체를
   if (r2.forceContextLoss) r2.forceContextLoss();
 }
 
-let viewAspect = 1;
+let viewAspect = 1, baseFov = 46, bufH = 720;
 function resize() {
   const w = Math.max(1, window.innerWidth), h = Math.max(1, window.innerHeight);
   renderer.setSize(w, h, false);
-  viewAspect = w / h;
-  camera.fov = viewAspect < 1 ? lerp(46, 62, clamp((1 - viewAspect) / 0.55, 0, 1)) : 46;      // 세로 화면에서는 시야를 넓힌다
-  PXF = renderer.getDrawingBufferSize(new T.Vector2()).y / (2 * Math.tan(camera.fov * PI / 360));
+  viewAspect = w / h; bufH = renderer.getDrawingBufferSize(new T.Vector2()).y;
+  baseFov = viewAspect < 1 ? lerp(46, 62, clamp((1 - viewAspect) / 0.55, 0, 1)) : 46;      // 세로 화면에서는 시야를 넓힌다
+  setFov(baseFov);
+}
+function setFov(f) {                    // 시야각이 바뀌면 화면 크기를 재는 값도 같이 바꾼다
+  camera.fov = f;
+  PXF = bufH / (2 * Math.tan(f * PI / 360));
   snowMat.uniforms.uPx.value = PXF * 0.0065;
 }
 function applyQuality() {
@@ -2511,14 +2581,14 @@ function showBest() { if (store.best > 0) { $('bestLine').hidden = false; $('bes
 let shadowD = 0;
 function updateCamera(dt) {
   const asp = viewAspect, tall = asp < 0.8;
-  let k, vx = 0, vy = 0;
+  let k, vx = 0, vy = 0, fov = baseFov, wide = 0;
   if (G.mode === 'title') {
     const a = -0.17 + Math.sin(G.t * 0.1) * 0.16, d = tall ? 66 : 42;      // 달이 로고와 트리 사이에 걸리는 각도
     _cp.set(Math.sin(a) * d, tall ? 16 : 10.5, Math.cos(a) * d); _cl.set(0, tall ? 8.5 : 7.4, 0);
     vx = tall ? 0 : -0.2; vy = tall ? -0.04 : 0; k = 1.2;
   } else if (G.mode === 'ending' || G.mode === 'result') {
     // 결과 카드가 가리지 않는 빈자리 한가운데에 눈사람이 정면으로 꽉 차게 들어오도록 거리와 위치를 잡는다
-    const r = G.r, w = window.innerWidth, h = window.innerHeight, f = h / 2 / Math.tan(camera.fov * PI / 360);
+    const r = G.r, w = window.innerWidth, h = window.innerHeight, f = h / 2 / Math.tan(baseFov * PI / 360);
     let freeW = w, freeH = h * 0.38 - 12, cx = w / 2, cy = freeH / 2 + 12;                 // 카드가 아래에 깔리는 화면
     if (!(asp < 0.8 || w <= 640)) {                                                        // 카드가 오른쪽에 서는 화면
       freeW = Math.max(140, w - Math.max(w * 0.05, 20) - Math.min(h <= 560 ? 440 : 400, w - 40) - 12);
@@ -2531,13 +2601,17 @@ function updateCamera(dt) {
     vx = 0.5 - cx / w; vy = 0.5 - cy / h; k = 1.8;
   } else {
     G.camR = damp(G.camR, G.r, 2.2, dt);
-    const cr = G.camR, D = (7.4 * cr + 4.8) * (asp < 1 ? 1 + (1 - asp) * 0.45 : 1), pitch = 0.74;
+    // 커질수록 광각으로 벌어지면서 더 멀리 물러난다. 눈덩이가 화면을 채우지 않고 둘레가 넓게 보인다
+    const cr = G.camR; wide = smooth(0, 1, Math.log(cr / 0.6) / Math.log(25));
+    const D = (lerp(7.4, 10.4, wide) * cr + 4.8) * (asp < 1 ? 1 + (1 - asp) * 0.45 : 1), pitch = 0.74;
+    fov = baseFov + wide * (asp < 1 ? 11 : 14);
     G.lookX = damp(G.lookX, G.vx * 0.28, 2.5, dt); G.lookZ = damp(G.lookZ, G.vz * 0.28, 2.5, dt);
     _cl.set(G.x + G.lookX, cr * 0.8, G.z - cr * 1.3 + G.lookZ);
     _cp.set(_cl.x, _cl.y + Math.sin(pitch) * D, _cl.z + Math.cos(pitch) * D);
     k = G.mode === 'ready' ? 2.8 : 7;
   }
-  if (G.camSnap) { camPos.copy(_cp); camLook.copy(_cl); view.x = vx; view.y = vy; G.camSnap = false; }
+  if (G.camSnap) { camPos.copy(_cp); camLook.copy(_cl); view.x = vx; view.y = vy; G.camSnap = false; setFov(fov); }
+  if (Math.abs(camera.fov - fov) > 0.01) setFov(damp(camera.fov, fov, 2.5, dt));
   const f = 1 - Math.exp(-k * dt);
   camPos.lerp(_cp, f); camLook.lerp(_cl, f);
   view.x = damp(view.x, vx, 2.5, dt); view.y = damp(view.y, vy, 2.5, dt);
@@ -2554,7 +2628,7 @@ function updateCamera(dt) {
   scene.fog.near = D * 1.8 + 25; scene.fog.far = D * 5 + 190;
 
   // 그림자는 화면에 보이는 범위만 덮는다
-  let S = Math.max(16, D * 1.15);
+  let S = Math.max(16, D * (1.15 + wide * 0.3));
   S = Math.pow(1.3, Math.ceil(Math.log(S) / Math.log(1.3)));
   const sc = sun.shadow.camera;
   if (sc.right !== S) { sc.left = -S; sc.right = S; sc.top = S; sc.bottom = -S; sc.near = 1; sc.far = S * 5; sc.updateProjectionMatrix(); sun.shadow.normalBias = S * 0.0016; }
@@ -2562,7 +2636,7 @@ function updateCamera(dt) {
     shadowD = D;
     for (const tp of TYPE_LIST) { const cast = tp.h >= D * 0.006 && !(tp.sea && D < 30); for (const e of REGMAP[tp.id]) e.lit.castShadow = cast; }
   }
-  const tex = S / 128, tx = Math.round(camLook.x / tex) * tex, tz = Math.round(camLook.z / tex) * tex;
+  const tex = S / 128, tx = Math.round(camLook.x / tex) * tex, tz = Math.round((camLook.z - D * 0.3 * wide) / tex) * tex;
   sun.target.position.set(tx, 0, tz);
   sun.position.set(tx + SUN_DIR.x * S * 2.4, SUN_DIR.y * S * 2.4, tz + SUN_DIR.z * S * 2.4);
 
@@ -2682,7 +2756,7 @@ function boot(data) {
   booted = true;
   if (data && typeof data.best === 'number') store.best = Math.max(store.best, data.best);
   if (data && typeof data.muted === 'boolean') store.muted = data.muted;
-  syncSound(); showBest(); applyQuality(); newMap(); resetWorld();
+  syncSound(); showBest(); applyQuality(); newMap(); resetWorld(); Rank.render();
   requestAnimationFrame(frame);
 }
 // 새 버전이 올라와 페이지가 다시 열려도 기록과 소리 설정은 이어진다
