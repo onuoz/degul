@@ -190,7 +190,9 @@ a.ghost{display:inline-block;text-decoration:none}
 
 <style>
 #result{align-items:center;justify-content:flex-end;padding-right:max(5vw,20px)}
-.card{width:min(100%,400px);max-height:100%;overflow-y:auto;touch-action:pan-y;padding:18px 20px 20px;display:grid;gap:12px;animation:cardin .5s cubic-bezier(.2,1.3,.4,1) both}
+/* 내용이 길면 가운데만 밀리고, 다시 굴리기 버튼은 카드 맨 아래에 늘 보인다 */
+.card{width:min(100%,400px);max-height:100%;overflow:hidden;display:flex;flex-direction:column;animation:cardin .5s cubic-bezier(.2,1.3,.4,1) both}
+.cbody{min-height:0;overflow-y:auto;touch-action:pan-y;padding:18px 20px 14px;display:grid;grid-auto-rows:max-content;gap:12px;-webkit-mask-image:linear-gradient(#000 calc(100% - 16px),transparent);mask-image:linear-gradient(#000 calc(100% - 16px),transparent)}
 @keyframes cardin{from{opacity:0;transform:translateY(40px) scale(.94)}}
 .rk{font-size:clamp(17px,2.6vmin,21px);color:var(--berry)}
 .hgt{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
@@ -209,12 +211,13 @@ a.ghost{display:inline-block;text-decoration:none}
 .rline{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:15px;padding:7px 12px;border-radius:12px;background:#ffe9b0}
 .rline button,.rline a{font-size:14px;padding:.35em .9em;margin-left:auto;text-decoration:none}
 .rline input{font-size:14px;flex:1 1 7em;width:7em}
-.acts{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;padding-top:2px}
-@media (max-height:560px){ .card{width:min(100%,440px);padding:12px 16px 14px;gap:8px} .note{display:none} .rline{padding:4px 10px;font-size:14px} .hgt b{font-size:40px} .stats div{padding:5px} .dex{grid-template-columns:repeat(13,1fr);gap:3px} .card .go{font-size:20px} }
+.acts{flex:none;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;padding:4px 20px 20px}
+@media (max-height:560px){ .card{width:min(100%,440px)} .cbody{padding:12px 16px 10px;gap:8px} .acts{padding:2px 16px 14px} .note{display:none} .rline{padding:4px 10px;font-size:14px} .hgt b{font-size:40px} .stats div{padding:5px} .dex{grid-template-columns:repeat(13,1fr);gap:3px} .card .go{font-size:20px} }
 @media (max-aspect-ratio:4/5),(max-width:640px){ #result{align-items:flex-end;justify-content:center;padding-right:max(20px,env(safe-area-inset-right))} .card{max-height:62%} }
 </style>
 <section id="result" class="screen" hidden aria-label="결과">
   <div class="card stk">
+   <div class="cbody">
     <p class="rk" id="resRank"></p>
     <p class="hgt"><small>눈사람 키</small><b id="resH"></b><span id="resNew" class="new" hidden>신기록!</span></p>
     <p class="note" id="resNote"></p>
@@ -226,6 +229,7 @@ a.ghost{display:inline-block;text-decoration:none}
       <div><dt>최고 기록</dt><dd id="resBest"></dd></div>
     </dl>
     <ul class="dex" id="resDex" aria-label="붙인 물건 모음"></ul>
+   </div>
     <div class="acts"><button id="btnAgain" class="go">다시 굴리기</button><button id="btnRank2" class="ghost">전체 랭킹</button></div>
   </div>
 </section>
@@ -1773,7 +1777,7 @@ window.addEventListener('keydown', e => {
 window.addEventListener('keyup', e => { input.keys.delete(e.code); });
 window.addEventListener('blur', () => { input.keys.clear(); });
 canvas.addEventListener('pointerdown', e => {
-  if (G.mode !== 'play' || G.paused || input.pid !== -1) return;
+  if ((G.mode !== 'play' && G.mode !== 'ready') || G.paused || input.pid !== -1) return;      // 준비 글자가 떠 있을 때 미리 눌러도 출발하면 바로 구른다
   input.pid = e.pointerId; input.ox = e.clientX; input.oy = e.clientY;
   try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* 캡처 없이도 동작 */ }
   ui.stick(true, e.clientX, e.clientY); ui.knob(0, 0);
@@ -2401,7 +2405,8 @@ function frame(now) {
   requestAnimationFrame(frame);
   const raw = (now - lastNow) / 1000; lastNow = now;
   if (raw <= 0) return;
-  if (raw > 0.5) { if (++stall < 3) return; if (quality > 0) { quality--; applyQuality(); } } else stall = 0;      // 탭이 쉬다 돌아온 프레임은 건너뛴다. 계속 이러면 아주 느린 기기다
+  // 탭이 쉬다 돌아온 프레임은 건너뛴다. 자꾸 이러면 아주 느린 기기라서, 화질을 낮추고 바닥까지 낮춘 뒤에는 건너뛰지 않는다
+  if (raw > 0.5) { stall += 2; if (quality > 0) { if (stall < 5) return; stall = 0; quality--; applyQuality(); } } else if (stall > 0) stall--;
   if ((G.mode === 'play' || G.mode === 'title') && !G.paused && quality > 0) {   // 느린 기기에서는 화질을 한 단계씩 낮춘다
     if (settle > 0) settle -= raw;
     else { slowAcc += raw; if (++slowN >= 45) { if (slowAcc / slowN > 1 / 30) { quality--; applyQuality(); settle = 2; } slowAcc = 0; slowN = 0; } }
